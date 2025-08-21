@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEZA Compliance Portal - Executive Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary-bg: #f8f9fa;
+            --sidebar-bg: #0A192F;
+            --sidebar-text: #a8b2d1;
+            --sidebar-active-text: #ffffff;
+            --sidebar-active-bg: rgba(255, 255, 255, 0.05);
+            --accent-gold: #D4AF37;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* Dark Mode Styles */
+        html.dark {
+            --primary-bg: #111827;
+            --sidebar-bg: #1f2937;
+            --sidebar-text: #9ca3af;
+            --sidebar-active-text: #ffffff;
+            --sidebar-active-bg: rgba(255, 255, 255, 0.1);
+            --accent-gold: #eab308;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease-in-out;
+            color: var(--sidebar-text);
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+        }
+        
+        .sidebar-link.active {
+            border-left: 3px solid var(--accent-gold);
+            padding-left: calc(1.25rem - 3px); /* Adjust padding to keep text aligned */
+        }
+        
+        .stat-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .status-pill-approved { background-color: #d1fae5; color: #065f46; }
+        .status-pill-pending { background-color: #fef3c7; color: #92400e; }
+        .status-pill-rejected { background-color: #fee2e2; color: #991b1b; }
+
+        html.dark .status-pill-approved { background-color: #064e3b; color: #a7f3d0; }
+        html.dark .status-pill-pending { background-color: #78350f; color: #fde68a; }
+        html.dark .status-pill-rejected { background-color: #7f1d1d; color: #fecaca; }
+
+        .btn-primary-gold {
+            background-color: var(--accent-gold);
+            color: #111827;
+            font-weight: 600;
+        }
+        .btn-primary-gold:hover {
+            background-color: #c09d2e;
+        }
+        
+        .table-auto th {
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body class="h-full bg-white">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] flex flex-col transition-all duration-300 fixed h-full lg:relative lg:translate-x-0 -translate-x-full z-30">
+            <div class="p-6 text-center">
+                <a href="#" class="text-2xl font-bold text-white font-heading">SEZA Portal</a>
+            </div>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a href="#" class="sidebar-link active flex items-center p-3 rounded-lg" data-title="Dashboard">
+                    <i class="bi bi-grid-1x2-fill text-xl w-6 text-center"></i>
+                    <span class="ml-4 font-medium sidebar-label">Dashboard</span>
+                </a>
+                <a href="/compliance-form" class="sidebar-link flex items-center p-3 rounded-lg" data-title="New Submission">
+                    <i class="bi bi-file-earmark-plus text-xl w-6 text-center"></i>
+                    <span class="ml-4 font-medium sidebar-label">New Submission</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center p-3 rounded-lg" data-title="My Submissions">
+                    <i class="bi bi-archive text-xl w-6 text-center"></i>
+                    <span class="ml-4 font-medium sidebar-label">My Submissions</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center p-3 rounded-lg" data-title="Resources">
+                    <i class="bi bi-journal-bookmark text-xl w-6 text-center"></i>
+                    <span class="ml-4 font-medium sidebar-label">Resources</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center p-3 rounded-lg" data-title="Settings">
+                    <i class="bi bi-gear text-xl w-6 text-center"></i>
+                    <span class="ml-4 font-medium sidebar-label">Settings</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-gray-700">
+                <a href="#" class="sidebar-link flex items-center p-3 rounded-lg" onclick="handleLogout()">
+                    <i class="bi bi-box-arrow-left text-xl w-6 text-center"></i>
+                    <span class="ml-4 font-medium sidebar-label">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-[var(--card-bg)] shadow-sm sticky top-0 z-20">
+                <div class="mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-between h-16">
+                        <!-- Mobile Sidebar Toggle -->
+                        <button id="mobileSidebarToggle" class="lg:hidden text-[var(--text-secondary)]">
+                            <i class="bi bi-list text-2xl"></i>
+                        </button>
+                        
+                        <!-- Page Title -->
+                        <h1 id="userName" class="text-xl font-semibold text-[var(--text-primary)] hidden sm:block">Welcome, User</h1>
+
+                        <div class="flex items-center space-x-4">
+                            <!-- New Submission Button -->
+                             <a href="/compliance-form" class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                <i class="bi bi-plus-lg mr-2"></i> New Submission
+                            </a>
+                            
+                            <!-- Dark Mode Toggle -->
+                            <button id="darkModeToggle" class="p-2 rounded-full text-[var(--text-secondary)] hover:bg-gray-200 dark:hover:bg-gray-700">
+                                <i class="bi bi-moon-stars-fill"></i>
+                            </button>
+
+                            <!-- Notifications -->
+                            <button id="notificationsBtn" class="p-2 rounded-full text-[var(--text-secondary)] hover:bg-gray-200 dark:hover:bg-gray-700 relative">
+                                <i class="bi bi-bell-fill text-lg"></i>
+                                <span class="absolute top-1 right-1 flex h-3 w-3">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                                </span>
+                            </button>
+
+                            <!-- Profile Dropdown -->
+                            <div class="relative">
+                                <button id="profileDropdownBtn" class="flex items-center space-x-2">
+                                    <img class="h-9 w-9 rounded-full object-cover" src="https://ui-avatars.com/api/?name=User&background=D4AF37&color=1C1C28" alt="User">
+                                </button>
+                                <div id="profileDropdownMenu" class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-[var(--card-bg)] ring-1 ring-black ring-opacity-5 focus:outline-none hidden">
+                                    <a href="profile.html" class="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-gray-100 dark:hover:bg-gray-600">Your Profile</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-gray-100 dark:hover:bg-gray-600">Settings</a>
+                                    <a href="#" onclick="handleLogout()" class="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-gray-100 dark:hover:bg-gray-600">Sign out</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-6 lg:p-8">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="stat-card p-6 rounded-xl border-l-4 border-blue-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-[var(--text-secondary)]">Total Submissions</p>
+                                    <p id="totalSubmissions" class="text-3xl font-bold text-[var(--text-primary)]">0</p>
+                                </div>
+                                <div class="bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-400 p-3 rounded-full">
+                                    <i class="bi bi-file-earmark-text text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-6 rounded-xl border-l-4 border-yellow-500">
+                             <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-[var(--text-secondary)]">Pending Review</p>
+                                    <p id="pendingSubmissions" class="text-3xl font-bold text-[var(--text-primary)]">0</p>
+                                </div>
+                                <div class="bg-yellow-100 text-yellow-600 dark:bg-yellow-900/50 dark:text-yellow-400 p-3 rounded-full">
+                                    <i class="bi bi-hourglass-split text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-6 rounded-xl border-l-4 border-green-500">
+                             <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-[var(--text-secondary)]">Approval Rate</p>
+                                    <p id="approvalRate" class="text-3xl font-bold text-[var(--text-primary)]">0%</p>
+                                </div>
+                                <div class="bg-green-100 text-green-600 dark:bg-green-900/50 dark:text-green-400 p-3 rounded-full">
+                                    <i class="bi bi-check2-circle text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submissions Table -->
+                    <div class="bg-[var(--card-bg)] rounded-xl shadow-sm border border-[var(--border-color)] overflow-hidden">
+                        <div class="p-6 flex flex-col sm:flex-row sm:justify-between sm:items-center space-y-4 sm:space-y-0">
+                            <h2 class="text-lg font-semibold text-[var(--text-primary)]">My Submissions</h2>
+                            <div class="flex items-center space-x-2">
+                                <button data-status="all" class="filter-btn px-3 py-1 text-sm rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 ring-2 ring-blue-500">All</button>
+                                <button data-status="pending" class="filter-btn px-3 py-1 text-sm rounded-md bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">Pending</button>
+                                <button data-status="approved" class="filter-btn px-3 py-1 text-sm rounded-md bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">Approved</button>
+                                <button data-status="rejected" class="filter-btn px-3 py-1 text-sm rounded-md bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">Rejected</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                <thead class="text-xs text-[var(--text-secondary)] uppercase bg-gray-50 dark:bg-gray-700/50 border-b border-[var(--border-color)]">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Submission ID</th>
+                                        <th scope="col" class="px-6 py-3">Date</th>
+                                        <th scope="col" class="px-6 py-3">Status</th>
+                                        <th scope="col" class="px-6 py-3">Type</th>
+                                        <th scope="col" class="px-6 py-3"><span class="sr-only">Actions</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="submissionsTableBody">
+                                    <!-- Rows will be injected by JS -->
+                                    <tr><td colspan="5" class="text-center p-8">Loading submissions...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Submission Detail Modal -->
+    <div id="submissionModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="bg-[var(--card-bg)] rounded-2xl shadow-xl w-full max-w-2xl m-4 transform transition-all">
+            <div class="flex justify-between items-center p-4 border-b border-[var(--border-color)]">
+                 <h2 class="text-xl font-semibold text-[var(--text-primary)]" id="modal-title">Submission Details</h2>
+                 <button id="closeModalBtn" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                     <i class="bi bi-x-lg text-xl"></i>
+                 </button>
+            </div>
+            <div id="modalContent" class="p-6 text-sm space-y-3 text-[var(--text-secondary)] max-h-[70vh] overflow-y-auto">
+                <!-- Details will be rendered here -->
+            </div>
+            <div class="p-4 bg-gray-50 dark:bg-gray-800/50 text-right rounded-b-2xl">
+                <button onclick="document.getElementById('submissionModal').classList.add('hidden')" class="px-4 py-2 text-sm font-medium rounded-md text-gray-700 bg-white dark:bg-gray-600 dark:text-gray-200 border border-gray-300 dark:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Submissions Modal -->
+    <div id="mySubmissionsModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 hidden" aria-labelledby="submissions-modal-title" role="dialog" aria-modal="true">
+        <div class="bg-[var(--card-bg)] rounded-2xl shadow-xl w-full max-w-6xl m-4 transform transition-all">
+            <div class="flex justify-between items-center p-4 border-b border-[var(--border-color)]">
+                <h2 class="text-xl font-semibold text-[var(--text-primary)]" id="submissions-modal-title">My Submissions</h2>
+                <button id="closeSubmissionsBtn" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                    <i class="bi bi-x-lg text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-[80vh] overflow-y-auto">
+                <!-- Enhanced Submissions View -->
+                <div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center space-y-4 sm:space-y-0">
+                    <div class="flex items-center space-x-2">
+                        <button data-status="all" class="submissions-filter-btn px-3 py-1 text-sm rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 ring-2 ring-blue-500">All</button>
+                        <button data-status="pending" class="submissions-filter-btn px-3 py-1 text-sm rounded-md bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">Pending</button>
+                        <button data-status="approved" class="submissions-filter-btn px-3 py-1 text-sm rounded-md bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">Approved</button>
+                        <button data-status="rejected" class="submissions-filter-btn px-3 py-1 text-sm rounded-md bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">Rejected</button>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="text" id="submissionsSearch" placeholder="Search submissions..." 
+                               class="px-3 py-1 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <button onclick="exportSubmissions()" class="px-3 py-1 text-sm bg-green-600 text-white rounded-md hover:bg-green-700">
+                            <i class="bi bi-download mr-1"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                        <thead class="text-xs text-[var(--text-secondary)] uppercase bg-gray-50 dark:bg-gray-700/50 border-b border-[var(--border-color)]">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">ID</th>
+                                <th scope="col" class="px-6 py-3">Date Submitted</th>
+                                <th scope="col" class="px-6 py-3">Status</th>
+                                <th scope="col" class="px-6 py-3">Type</th>
+                                <th scope="col" class="px-6 py-3">Last Updated</th>
+                                <th scope="col" class="px-6 py-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalSubmissionsTableBody">
+                            <!-- Rows will be injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Modal -->
+    <div id="resourcesModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 hidden" aria-labelledby="resources-modal-title" role="dialog" aria-modal="true">
+        <div class="bg-[var(--card-bg)] rounded-2xl shadow-xl w-full max-w-4xl m-4 transform transition-all">
+            <div class="flex justify-between items-center p-4 border-b border-[var(--border-color)]">
+                <h2 class="text-xl font-semibold text-[var(--text-primary)]" id="resources-modal-title">Resources & Documentation</h2>
+                <button id="closeResourcesBtn" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                    <i class="bi bi-x-lg text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-[80vh] overflow-y-auto">
+                <!-- Resource Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Compliance Guidelines -->
+                    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <i class="bi bi-shield-check text-blue-600 dark:text-blue-400 text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-[var(--text-primary)]">Compliance Guidelines</h3>
+                        </div>
+                        <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
+                            <li><a href="#" class="hover:text-blue-600 flex items-center"><i class="bi bi-file-pdf mr-2"></i>SEZA Compliance Manual</a></li>
+                            <li><a href="#" class="hover:text-blue-600 flex items-center"><i class="bi bi-file-pdf mr-2"></i>Tax Return Guidelines</a></li>
+                            <li><a href="#" class="hover:text-blue-600 flex items-center"><i class="bi bi-file-pdf mr-2"></i>Annual Report Requirements</a></li>
+                            <li><a href="#" class="hover:text-blue-600 flex items-center"><i class="bi bi-file-pdf mr-2"></i>Environmental Compliance</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Forms & Templates -->
+                    <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <i class="bi bi-file-earmark-text text-green-600 dark:text-green-400 text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-[var(--text-primary)]">Forms & Templates</h3>
+                        </div>
+                        <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
+                            <li><button onclick="downloadTemplate('compliance-return')" class="hover:text-green-600 flex items-center"><i class="bi bi-download mr-2"></i>Compliance Return Template</button></li>
+                            <li><button onclick="downloadTemplate('tax-return')" class="hover:text-green-600 flex items-center"><i class="bi bi-download mr-2"></i>Tax Return Form</button></li>
+                            <li><button onclick="downloadTemplate('annual-report')" class="hover:text-green-600 flex items-center"><i class="bi bi-download mr-2"></i>Annual Report Template</button></li>
+                            <li><button onclick="downloadTemplate('amendment-form')" class="hover:text-green-600 flex items-center"><i class="bi bi-download mr-2"></i>Amendment Form</button></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Training & Tutorials -->
+                    <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <i class="bi bi-play-circle text-purple-600 dark:text-purple-400 text-2xl mr-3"></i>
+                            <h3 class="font-semibold text-[var(--text-primary)]">Training & Tutorials</h3>
+                        </div>
+                        <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
+                            <li><a href="#" class="hover:text-purple-600 flex items-center"><i class="bi bi-play mr-2"></i>Portal Navigation Tutorial</a></li>
+                            <li><a href="#" class="hover:text-purple-600 flex items-center"><i class="bi bi-play mr-2"></i>Submission Process Guide</a></li>
+                            <li><a href="#" class="hover:text-purple-600 flex items-center"><i class="bi bi-play mr-2"></i>Document Upload Best Practices</a></li>
+                            <li><a href="#" class="hover:text-purple-600 flex items-center"><i class="bi bi-play mr-2"></i>Compliance Calendar Setup</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Help & Support Section -->
+                <div class="mt-8 bg-gray-50 dark:bg-gray-800/50 rounded-lg p-6">
+                    <h3 class="font-semibold text-[var(--text-primary)] mb-4 flex items-center">
+                        <i class="bi bi-headset text-blue-600 mr-2"></i>
+                        Help & Support
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-medium text-[var(--text-primary)] mb-2">Contact Support</h4>
+                            <p class="text-sm text-[var(--text-secondary)] mb-2">Need help? Our support team is here for you.</p>
+                            <div class="space-y-1 text-sm">
+                                <p><i class="bi bi-envelope mr-2"></i>support@seza.go.ke</p>
+                                <p><i class="bi bi-telephone mr-2"></i>+254 20 123 4567</p>
+                                <p><i class="bi bi-clock mr-2"></i>Mon-Fri, 8:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-[var(--text-primary)] mb-2">Quick Actions</h4>
+                            <div class="space-y-2">
+                                <button onclick="openTicket()" class="w-full text-left px-3 py-2 bg-blue-100 dark:bg-blue-900/30 rounded text-sm hover:bg-blue-200 dark:hover:bg-blue-900/50">
+                                    <i class="bi bi-ticket mr-2"></i>Submit Support Ticket
+                                </button>
+                                <button onclick="scheduleCall()" class="w-full text-left px-3 py-2 bg-green-100 dark:bg-green-900/30 rounded text-sm hover:bg-green-200 dark:hover:bg-green-900/50">
+                                    <i class="bi bi-calendar mr-2"></i>Schedule a Call
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 hidden" aria-labelledby="settings-modal-title" role="dialog" aria-modal="true">
+        <div class="bg-[var(--card-bg)] rounded-2xl shadow-xl w-full max-w-2xl m-4 transform transition-all">
+            <div class="flex justify-between items-center p-4 border-b border-[var(--border-color)]">
+                <h2 class="text-xl font-semibold text-[var(--text-primary)]" id="settings-modal-title">Settings</h2>
+                <button id="closeSettingsBtn" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                    <i class="bi bi-x-lg text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6 text-[var(--text-secondary)] max-h-[70vh] overflow-y-auto">
+                <!-- Profile Settings -->
+                <div>
+                    <h3 class="font-semibold text-[var(--text-primary)] mb-2">Profile</h3>
+                    <div class="flex flex-col gap-2">
+                        <input type="text" class="border rounded p-2" placeholder="Full Name" />
+                        <input type="email" class="border rounded p-2" placeholder="Email Address" />
+                        <button class="btn-primary-gold rounded p-2 mt-2 w-max">Update Profile</button>
+                    </div>
+                </div>
+                <!-- Notification Preferences -->
+                <div>
+                    <h3 class="font-semibold text-[var(--text-primary)] mb-2">Notifications</h3>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" checked class="accent-blue-600" /> Email notifications
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-600" /> In-app notifications
+                    </label>
+                </div>
+                <!-- Security -->
+                <div>
+                    <h3 class="font-semibold text-[var(--text-primary)] mb-2">Security</h3>
+                    <button class="btn-primary-gold rounded p-2 w-max">Change Password</button>
+                    <button class="btn-primary-gold rounded p-2 w-max mt-2">Logout All Devices</button>
+                </div>
+                <!-- Theme -->
+                <div>
+                    <h3 class="font-semibold text-[var(--text-primary)] mb-2">Theme</h3>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="settingsDarkModeToggle" class="accent-blue-600" /> Dark Mode
+                    </label>
+                </div>
+                <!-- Privacy -->
+                <div>
+                    <h3 class="font-semibold text-[var(--text-primary)] mb-2">Privacy & Data</h3>
+                    <button class="btn-primary-gold rounded p-2 w-max">Download My Data</button>
+                    <button class="btn-primary-gold rounded p-2 w-max mt-2">Request Account Deletion</button>
+                </div>
+            </div>
+            <div class="p-4 bg-gray-50 dark:bg-gray-800/50 text-right rounded-b-2xl">
+                <button id="closeSettingsBtn2" class="px-4 py-2 text-sm font-medium rounded-md text-gray-700 bg-white dark:bg-gray-600 dark:text-gray-200 border border-gray-300 dark:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button for Mobile -->
+    <a href="/compliance-form" class="lg:hidden fixed bottom-6 right-6 bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 transition-transform transform hover:scale-110">
+        <i class="bi bi-plus-lg text-2xl"></i>
+        <span class="sr-only">New Submission</span>
+    </a>
+
+
+    <script>
+        // --- Existing JavaScript Logic ---
+        // This ensures that all your backend connections and dynamic updates
+        // continue to work as they did before the redesign.
+
+        let allSubmissions = [];
+        let filteredStatus = 'all';
+
+        // --- Core Functions ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication first
+            const token = localStorage.getItem('seza_token');
+            if (!token) {
+                console.log('No authentication token found, redirecting to login');
+                window.location.href = '/login';
+                return;
+            }
+            
+            console.log('User dashboard loading with valid token');
+            fetchSubmissions();
+            setupEventListeners();
+            fetchUserProfile();
+        });
+        
+        function setupEventListeners() {
+            setupProfileDropdown();
+            setupStatusFilters();
+            setupSidebar();
+            setupModal();
+            setupDarkMode();
+            setupSettingsModal();
+            setupMySubmissionsModal();
+            setupResourcesModal();
+        }
+
+        async function fetchSubmissions() {
+            try {
+                // Get token from localStorage
+                const token = localStorage.getItem('seza_token');
+                if (!token) {
+                    console.error('No authentication token found');
+                    window.location.href = '/login';
+                    return;
+                }
+
+                // Fetch real submissions from backend
+                const response = await fetch('http://localhost:3000/api/submissions', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        localStorage.removeItem('seza_token');
+                        window.location.href = '/login';
+                        return;
+                    }
+                    throw new Error('Failed to fetch submissions');
+                }
+                
+                const result = await response.json();
+                const submissions = result.data || result;
+                allSubmissions = submissions;
+                updateDashboardStats(allSubmissions);
+                renderSubmissionsTable(allSubmissions);
+            } catch (error) {
+                console.error('Error fetching submissions:', error);
+                showNotification('Error fetching data', 'error');
+                // Show fallback data
+                allSubmissions = [];
+                updateDashboardStats([]);
+                renderSubmissionsTable([]);
+            }
+        }
+        
+        // --- UI Update Functions ---
+        function updateDashboardStats(submissions) {
+            document.getElementById('totalSubmissions').textContent = submissions.length;
+            const pendingCount = submissions.filter(s => s.status === 'pending').length;
+            document.getElementById('pendingSubmissions').textContent = pendingCount;
+            const approvedCount = submissions.filter(s => s.status === 'approved').length;
+            const approvalRate = submissions.length ? ((approvedCount / submissions.length) * 100).toFixed(0) : 0;
+            document.getElementById('approvalRate').textContent = `${approvalRate}%`;
+        }
+
+        function renderSubmissionsTable(submissions) {
+            const tbody = document.getElementById('submissionsTableBody');
+            if (!tbody) return;
+            
+            let filtered = submissions;
+            if (filteredStatus !== 'all') {
+                filtered = submissions.filter(s => s.status === filteredStatus);
+            }
+
+            if (filtered.length === 0) {
+                 tbody.innerHTML = `<tr><td colspan="5" class="text-center p-8 text-gray-500">No submissions found for this filter.</td></tr>`;
+                 return;
+            }
+
+            tbody.innerHTML = filtered.map(submission => `
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 border-b border-[var(--border-color)] last:border-b-0">
+                    <td class="px-6 py-4 font-medium text-[var(--text-primary)]">#${submission.id}</td>
+                    <td class="px-6 py-4">${new Date(submission.created_at).toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <span class="status-pill status-pill-${submission.status || 'pending'}">
+                            ${(submission.status || 'pending').charAt(0).toUpperCase() + (submission.status || 'pending').slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">${submission.type || 'Compliance Return'}</td>
+                    <td class="px-6 py-4 text-right">
+                        <button onclick="viewSubmission(${submission.id})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                            View Details
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // --- UI Interaction Handlers ---
+        
+        function setupStatusFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-100', 'dark:bg-blue-900/50', 'text-blue-800', 'dark:text-blue-300');
+                        b.classList.add('bg-gray-100', 'text-gray-800', 'dark:bg-gray-700', 'dark:text-gray-300');
+                    });
+                    this.classList.add('ring-2', 'ring-blue-500', 'bg-blue-100', 'dark:bg-blue-900/50', 'text-blue-800', 'dark:text-blue-300');
+                    this.classList.remove('bg-gray-100', 'text-gray-800', 'dark:bg-gray-700', 'dark:text-gray-300');
+                    filteredStatus = this.dataset.status;
+                    renderSubmissionsTable(allSubmissions);
+                });
+            });
+        }
+
+        function setupModal() {
+            const modal = document.getElementById('submissionModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            
+            closeModalBtn.onclick = () => modal.classList.add('hidden');
+            
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            };
+        }
+        
+        function viewSubmission(id) {
+            const submission = allSubmissions.find(s => s.id === id);
+            if (!submission) return;
+            const modal = document.getElementById('submissionModal');
+            const content = document.getElementById('modalContent');
+            
+            let detailsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">';
+            for (const [key, value] of Object.entries(submission)) {
+                detailsHtml += `
+                    <div class="flex flex-col">
+                        <span class="text-xs font-semibold uppercase text-[var(--text-secondary)]">${key.replace(/_/g, ' ')}</span>
+                        <span class="text-base text-[var(--text-primary)]">${typeof value === 'object' ? JSON.stringify(value, null, 2) : value}</span>
+                    </div>
+                `;
+            }
+            detailsHtml += '</div>';
+
+            content.innerHTML = detailsHtml;
+            modal.classList.remove('hidden');
+        }
+
+        function setupProfileDropdown() {
+            const btn = document.getElementById('profileDropdownBtn');
+            const menu = document.getElementById('profileDropdownMenu');
+            if (!btn || !menu) return;
+
+            btn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                menu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!menu.contains(event.target) && !btn.contains(event.target)) {
+                    menu.classList.add('hidden');
+                }
+            });
+        }
+        
+        async function fetchUserProfile() {
+            try {
+                const token = localStorage.getItem('seza_token');
+                if (!token) {
+                    document.getElementById('userName').textContent = 'Welcome';
+                    return;
+                }
+
+                // Try to get user info from localStorage first
+                const userStr = localStorage.getItem('seza_user');
+                if (userStr) {
+                    const user = JSON.parse(userStr);
+                    if (user && user.username) {
+                        document.getElementById('userName').textContent = `Welcome, ${user.username}`;
+                        document.querySelectorAll('img[alt="User"]').forEach(img => {
+                            img.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.username)}&background=D4AF37&color=1C1C28&bold=true`;
+                        });
+                        return;
+                    }
+                }
+
+                // Fallback to API call
+                const response = await fetch('http://localhost:3000/api/users/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const user = await response.json();
+                    if (user && user.username) {
+                        document.getElementById('userName').textContent = `Welcome, ${user.username}`;
+                        document.querySelectorAll('img[alt="User"]').forEach(img => {
+                            img.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.username)}&background=D4AF37&color=1C1C28&bold=true`;
+                        });
+                    }
+                } else {
+                    // Use default fallback
+                    document.getElementById('userName').textContent = 'Welcome';
+                }
+            } catch (error) {
+                console.error('Error fetching user profile:', error);
+                document.getElementById('userName').textContent = 'Welcome';
+            }
+        }
+
+        function handleLogout() {
+            // Redirect to login page and clear any session/local storage
+            localStorage.clear();
+            sessionStorage.clear();
+            showNotification('You have been logged out.', 'info');
+            setTimeout(() => {
+                window.location.href = '/login';
+            }, 1000);
+        }
+
+        function showNotification(message, type = 'success') {
+            const container = document.body;
+            const notification = document.createElement('div');
+            const icon = type === 'error' ? 'bi-exclamation-triangle-fill' : 'bi-check-circle-fill';
+            const colorClass = type === 'error' ? 'bg-red-500' : 'bg-green-500';
+            
+            notification.className = `fixed top-5 right-5 z-50 flex items-center px-4 py-3 rounded-lg shadow-xl text-white ${colorClass} transform translate-x-full opacity-0 transition-all duration-300 ease-out`;
+            notification.innerHTML = `<i class="bi ${icon} mr-2"></i><span>${message}</span>`;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full', 'opacity-0');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        function setupSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mobileToggle = document.getElementById('mobileSidebarToggle');
+            const mainContent = document.querySelector('main');
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 bg-black/30 z-20 lg:hidden';
+            overlay.style.display = 'none';
+            document.body.appendChild(overlay);
+
+            const openSidebar = () => {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.style.display = 'block';
+            };
+            
+            const closeSidebar = () => {
+                sidebar.classList.add('-translate-x-full');
+                overlay.style.display = 'none';
+            };
+
+            mobileToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openSidebar();
+            });
+
+            overlay.addEventListener('click', closeSidebar);
+            
+            // Set active link based on current page
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                const linkPage = new URL(link.href).pathname.split('/').pop();
+                if (linkPage === currentPage || (currentPage === 'dashboard.html' && link.dataset.title === 'Dashboard')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        function setupDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            const html = document.documentElement;
+
+            // Check for saved preference, or use system preference
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            
+            toggle.addEventListener('click', () => {
+                if (html.classList.contains('dark')) {
+                    html.classList.remove('dark');
+                    localStorage.theme = 'light';
+                } else {
+                    html.classList.add('dark');
+                    localStorage.theme = 'dark';
+                }
+            });
+        }
+
+        function setupSettingsModal() {
+            const settingsModal = document.getElementById('settingsModal');
+            const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+            const closeSettingsBtn2 = document.getElementById('closeSettingsBtn2');
+            // Open modal when sidebar Settings is clicked
+            document.querySelectorAll('.sidebar-link[data-title="Settings"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    settingsModal.classList.remove('hidden');
+                });
+            });
+            // Close modal
+            [closeSettingsBtn, closeSettingsBtn2].forEach(btn => {
+                btn.addEventListener('click', () => settingsModal.classList.add('hidden'));
+            });
+            window.addEventListener('click', function(event) {
+                if (event.target === settingsModal) {
+                    settingsModal.classList.add('hidden');
+                }
+            });
+            // Dark mode toggle in settings
+            const settingsDarkModeToggle = document.getElementById('settingsDarkModeToggle');
+            if (settingsDarkModeToggle) {
+                settingsDarkModeToggle.checked = document.documentElement.classList.contains('dark');
+                settingsDarkModeToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        document.documentElement.classList.add('dark');
+                        localStorage.theme = 'dark';
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.theme = 'light';
+                    }
+                });
+            }
+        }
+
+        // Setup My Submissions Modal
+        function setupMySubmissionsModal() {
+            const mySubmissionsModal = document.getElementById('mySubmissionsModal');
+            const closeSubmissionsBtn = document.getElementById('closeSubmissionsBtn');
+            
+            // Open modal when sidebar My Submissions is clicked
+            document.querySelectorAll('.sidebar-link[data-title="My Submissions"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    mySubmissionsModal.classList.remove('hidden');
+                    loadModalSubmissions();
+                });
+            });
+            
+            // Close modal
+            closeSubmissionsBtn.addEventListener('click', () => mySubmissionsModal.classList.add('hidden'));
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === mySubmissionsModal) {
+                    mySubmissionsModal.classList.add('hidden');
+                }
+            });
+
+            // Setup submissions filters in modal
+            document.querySelectorAll('.submissions-filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.submissions-filter-btn').forEach(b => {
+                        b.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-100', 'dark:bg-blue-900/50', 'text-blue-800', 'dark:text-blue-300');
+                        b.classList.add('bg-gray-100', 'text-gray-800', 'dark:bg-gray-700', 'dark:text-gray-300');
+                    });
+                    this.classList.add('ring-2', 'ring-blue-500', 'bg-blue-100', 'dark:bg-blue-900/50', 'text-blue-800', 'dark:text-blue-300');
+                    this.classList.remove('bg-gray-100', 'text-gray-800', 'dark:bg-gray-700', 'dark:text-gray-300');
+                    
+                    const status = this.dataset.status;
+                    filterModalSubmissions(status);
+                });
+            });
+
+            // Setup search in modal
+            const submissionsSearch = document.getElementById('submissionsSearch');
+            if (submissionsSearch) {
+                submissionsSearch.addEventListener('input', function() {
+                    const query = this.value.toLowerCase();
+                    searchModalSubmissions(query);
+                });
+            }
+        }
+
+        // Setup Resources Modal
+        function setupResourcesModal() {
+            const resourcesModal = document.getElementById('resourcesModal');
+            const closeResourcesBtn = document.getElementById('closeResourcesBtn');
+            
+            // Open modal when sidebar Resources is clicked
+            document.querySelectorAll('.sidebar-link[data-title="Resources"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    resourcesModal.classList.remove('hidden');
+                });
+            });
+            
+            // Close modal
+            closeResourcesBtn.addEventListener('click', () => resourcesModal.classList.add('hidden'));
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === resourcesModal) {
+                    resourcesModal.classList.add('hidden');
+                }
+            });
+        }
+
+        // Load submissions for modal view
+        function loadModalSubmissions() {
+            const tbody = document.getElementById('modalSubmissionsTableBody');
+            if (!tbody) return;
+            
+            if (allSubmissions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center p-8 text-gray-500">No submissions found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = allSubmissions.map(submission => `
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 border-b border-[var(--border-color)] last:border-b-0">
+                    <td class="px-6 py-4 font-medium text-[var(--text-primary)]">#${submission.id}</td>
+                    <td class="px-6 py-4">${new Date(submission.created_at).toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <span class="status-pill status-pill-${submission.status || 'pending'}">
+                            ${(submission.status || 'pending').charAt(0).toUpperCase() + (submission.status || 'pending').slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">${submission.type || 'Compliance Return'}</td>
+                    <td class="px-6 py-4">${new Date(submission.updated_at || submission.created_at).toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex space-x-2">
+                            <button onclick="viewSubmission(${submission.id})" class="text-blue-600 hover:text-blue-800 text-sm">
+                                <i class="bi bi-eye mr-1"></i>View
+                            </button>
+                            <button onclick="downloadSubmission(${submission.id})" class="text-green-600 hover:text-green-800 text-sm">
+                                <i class="bi bi-download mr-1"></i>Download
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter modal submissions
+        function filterModalSubmissions(status) {
+            const tbody = document.getElementById('modalSubmissionsTableBody');
+            if (!tbody) return;
+            
+            let filtered = allSubmissions;
+            if (status !== 'all') {
+                filtered = allSubmissions.filter(s => s.status === status);
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center p-8 text-gray-500">No submissions found for this filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(submission => `
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 border-b border-[var(--border-color)] last:border-b-0">
+                    <td class="px-6 py-4 font-medium text-[var(--text-primary)]">#${submission.id}</td>
+                    <td class="px-6 py-4">${new Date(submission.created_at).toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <span class="status-pill status-pill-${submission.status || 'pending'}">
+                            ${(submission.status || 'pending').charAt(0).toUpperCase() + (submission.status || 'pending').slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">${submission.type || 'Compliance Return'}</td>
+                    <td class="px-6 py-4">${new Date(submission.updated_at || submission.created_at).toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex space-x-2">
+                            <button onclick="viewSubmission(${submission.id})" class="text-blue-600 hover:text-blue-800 text-sm">
+                                <i class="bi bi-eye mr-1"></i>View
+                            </button>
+                            <button onclick="downloadSubmission(${submission.id})" class="text-green-600 hover:text-green-800 text-sm">
+                                <i class="bi bi-download mr-1"></i>Download
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Search modal submissions
+        function searchModalSubmissions(query) {
+            if (query.length < 2) {
+                loadModalSubmissions();
+                return;
+            }
+
+            const filtered = allSubmissions.filter(submission => 
+                submission.id.toString().toLowerCase().includes(query) ||
+                (submission.type && submission.type.toLowerCase().includes(query)) ||
+                (submission.status && submission.status.toLowerCase().includes(query))
+            );
+
+            const tbody = document.getElementById('modalSubmissionsTableBody');
+            if (!tbody) return;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center p-8 text-gray-500">No submissions found matching "${query}".</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(submission => `
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 border-b border-[var(--border-color)] last:border-b-0">
+                    <td class="px-6 py-4 font-medium text-[var(--text-primary)]">#${submission.id}</td>
+                    <td class="px-6 py-4">${new Date(submission.created_at).toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <span class="status-pill status-pill-${submission.status || 'pending'}">
+                            ${(submission.status || 'pending').charAt(0).toUpperCase() + (submission.status || 'pending').slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">${submission.type || 'Compliance Return'}</td>
+                    <td class="px-6 py-4">${new Date(submission.updated_at || submission.created_at).toLocaleDateString()}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex space-x-2">
+                            <button onclick="viewSubmission(${submission.id})" class="text-blue-600 hover:text-blue-800 text-sm">
+                                <i class="bi bi-eye mr-1"></i>View
+                            </button>
+                            <button onclick="downloadSubmission(${submission.id})" class="text-green-600 hover:text-green-800 text-sm">
+                                <i class="bi bi-download mr-1"></i>Download
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Export submissions from modal
+        window.exportSubmissions = function() {
+            const data = allSubmissions.map(sub => ({
+                ID: sub.id,
+                'Date Submitted': new Date(sub.created_at).toLocaleDateString(),
+                Status: sub.status,
+                Type: sub.type || 'Compliance Return',
+                'Last Updated': new Date(sub.updated_at || sub.created_at).toLocaleDateString()
+            }));
+
+            const csv = convertToCSV(data);
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `my_submissions_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            showNotification('Submissions exported successfully!', 'success');
+        };
+
+        // Download specific submission
+        window.downloadSubmission = function(id) {
+            const submission = allSubmissions.find(s => s.id === id);
+            if (!submission) return;
+            
+            showNotification(`Downloading submission #${id}...`, 'info');
+            // Simulate download
+            setTimeout(() => {
+                showNotification(`Submission #${id} downloaded successfully!`, 'success');
+            }, 1000);
+        };
+
+        // Download template from resources
+        window.downloadTemplate = function(templateType) {
+            const templates = {
+                'compliance-return': 'SEZA_Compliance_Return_Template.xlsx',
+                'tax-return': 'SEZA_Tax_Return_Form.pdf',
+                'annual-report': 'SEZA_Annual_Report_Template.docx',
+                'amendment-form': 'SEZA_Amendment_Form.pdf'
+            };
+            
+            const filename = templates[templateType] || 'SEZA_Template.pdf';
+            showNotification(`Downloading ${filename}...`, 'info');
+            
+            // Simulate template download
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = `data:application/octet-stream;base64,${btoa('Template content for ' + templateType)}`;
+                link.download = filename;
+                link.click();
+                showNotification(`${filename} downloaded successfully!`, 'success');
+            }, 1000);
+        };
+
+        // Open support ticket
+        window.openTicket = function() {
+            showNotification('Opening support ticket form...', 'info');
+            // In a real app, this would open a support ticket modal or redirect
+        };
+
+        // Schedule support call
+        window.scheduleCall = function() {
+            showNotification('Opening calendar to schedule a call...', 'info');
+            // In a real app, this would open a calendar widget
+        };
+
+        // Utility function to convert data to CSV
+        function convertToCSV(data) {
+            if (!data.length) return '';
+            const headers = Object.keys(data[0]);
+            const csvContent = [
+                headers.join(','),
+                ...data.map(row => headers.map(header => `"${row[header]}"`).join(','))
+            ].join('\n');
+            return csvContent;
+        }
+
+    </script>
+</body>
+</html>

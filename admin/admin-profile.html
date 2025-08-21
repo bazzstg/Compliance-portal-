@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEZA Admin Portal - Admin Profile Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .admin-card {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(220, 38, 38, 0.4);
+        }
+        
+        .btn-admin-primary {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(220, 38, 38, 0.3);
+        }
+        
+        .admin-badge {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <nav class="bg-white shadow-lg border-b-4 border-red-600 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='admin.html'" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-arrow-left text-gray-600"></i>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <img src="../shared/seza-logo.png" alt="SEZA Logo" class="h-8 w-auto" onerror="this.onerror=null;this.src='https://placehold.co/32x32/EF4444/FFFFFF?text=SEZA';">
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-800">Admin Profile Settings</h1>
+                            <p class="text-xs text-gray-600">SEZA Administrative Portal</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="admin-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        Administrator
+                    </div>
+                    <button onclick="window.location.href='admin.html'" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Admin Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 py-8">
+        <!-- Breadcrumb -->
+        <nav class="flex mb-6" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="admin.html" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-red-600">
+                        <i class="fas fa-tachometer-alt mr-2"></i>
+                        Admin Dashboard
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                        <span class="text-sm font-medium text-gray-500">Admin Profile</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+
+        <!-- Profile Header -->
+        <div class="admin-card p-8 mb-8">
+            <div class="flex items-center space-x-6 mb-6">
+                <div class="admin-avatar relative">
+                    <i class="fas fa-user-shield text-white text-4xl"></i>
+                    <button class="absolute bottom-0 right-0 bg-red-600 hover:bg-red-700 text-white rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                        <i class="fas fa-camera text-xs"></i>
+                    </button>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2" id="adminName">Jane Smith</h2>
+                    <p class="text-gray-600 mb-1" id="adminEmail">jane.smith@seza.go.ke</p>
+                    <p class="text-sm text-gray-500" id="adminDepartment">Special Economic Zones Authority</p>
+                    <div class="flex items-center mt-3 space-x-3">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            Active Admin
+                        </span>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
+                            <i class="fas fa-crown mr-2"></i>
+                            Senior Reviewer
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Admin Profile Form -->
+            <div class="lg:col-span-2">
+                <div class="admin-card p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Administrative Information</h3>
+                    
+                    <form id="adminProfileForm" class="space-y-6">
+                        <!-- Personal Details -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" id="firstName" name="firstName" value="Jane" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" value="Smith" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Official Contact Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="officialEmail" class="block text-sm font-medium text-gray-700 mb-2">Official Email</label>
+                                <input type="email" id="officialEmail" name="officialEmail" value="jane.smith@seza.go.ke" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="phoneNumber" class="block text-sm font-medium text-gray-700 mb-2">Office Phone</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" value="+254-20-123-4567" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Administrative Details -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="employeeId" class="block text-sm font-medium text-gray-700 mb-2">Employee ID</label>
+                                <input type="text" id="employeeId" name="employeeId" value="SEZA-ADM-001" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors" readonly>
+                            </div>
+                            <div>
+                                <label for="department" class="block text-sm font-medium text-gray-700 mb-2">Department</label>
+                                <select id="department" name="department" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                                    <option value="compliance">Compliance Review</option>
+                                    <option value="licensing">Licensing Department</option>
+                                    <option value="operations">Operations</option>
+                                    <option value="administration">Administration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="role" class="block text-sm font-medium text-gray-700 mb-2">Administrative Role</label>
+                                <select id="role" name="role" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                                    <option value="senior_reviewer" selected>Senior Reviewer</option>
+                                    <option value="compliance_officer">Compliance Officer</option>
+                                    <option value="reviewer">Reviewer</option>
+                                    <option value="admin">System Administrator</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="clearanceLevel" class="block text-sm font-medium text-gray-700 mb-2">Security Clearance</label>
+                                <select id="clearanceLevel" name="clearanceLevel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                                    <option value="level_3" selected>Level 3 - Senior</option>
+                                    <option value="level_2">Level 2 - Standard</option>
+                                    <option value="level_1">Level 1 - Basic</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Password Change Section -->
+                        <div class="border-t pt-6 mt-8">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-4">Security Settings</h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <label for="currentPassword" class="block text-sm font-medium text-gray-700 mb-2">Current Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="currentPassword" name="currentPassword" class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                                        <button type="button" onclick="togglePassword('currentPassword')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="newPassword" class="block text-sm font-medium text-gray-700 mb-2">New Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="newPassword" name="newPassword" class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                                        <button type="button" onclick="togglePassword('newPassword')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="confirmPassword" name="confirmPassword" class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors">
+                                        <button type="button" onclick="togglePassword('confirmPassword')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex justify-between items-center pt-6 border-t">
+                            <button type="button" onclick="resetAdminForm()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium transition-colors">
+                                <i class="fas fa-undo mr-2"></i>Reset Changes
+                            </button>
+                            
+                            <div class="flex space-x-4">
+                                <button type="button" onclick="window.location.href='admin.html'" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                    Cancel
+                                </button>
+                                <button type="submit" id="saveAdminBtn" class="btn-admin-primary text-white px-6 py-3 rounded-lg font-medium">
+                                    <i class="fas fa-save mr-2"></i>Update Profile
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin Actions Sidebar -->
+            <div class="space-y-6">
+                <!-- Account Status -->
+                <div class="admin-card p-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Account Status</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">Last Login</span>
+                            <span class="text-sm font-medium text-gray-800">Aug 13, 2024 14:30</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">Session Status</span>
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                <div class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1"></div>
+                                Active
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">Reviews Today</span>
+                            <span class="text-sm font-medium text-gray-800">12 submissions</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">Admin Since</span>
+                            <span class="text-sm font-medium text-gray-800">Jan 2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Actions -->
+                <div class="admin-card p-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Admin Actions</h4>
+                    <div class="space-y-3">
+                        <button onclick="exportAdminData()" class="w-full bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg p-4 text-left transition-colors group">
+                            <div class="flex items-center">
+                                <i class="fas fa-download text-blue-600 text-lg mr-3 group-hover:scale-110 transition-transform"></i>
+                                <div>
+                                    <div class="font-medium text-gray-800">Export Admin Data</div>
+                                    <div class="text-sm text-gray-600">Download admin profile data</div>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="viewAuditLog()" class="w-full bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-lg p-4 text-left transition-colors group">
+                            <div class="flex items-center">
+                                <i class="fas fa-history text-purple-600 text-lg mr-3 group-hover:scale-110 transition-transform"></i>
+                                <div>
+                                    <div class="font-medium text-gray-800">View Audit Log</div>
+                                    <div class="text-sm text-gray-600">Check your admin activities</div>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="requestSupportAccess()" class="w-full bg-yellow-50 hover:bg-yellow-100 border border-yellow-200 rounded-lg p-4 text-left transition-colors group">
+                            <div class="flex items-center">
+                                <i class="fas fa-headset text-yellow-600 text-lg mr-3 group-hover:scale-110 transition-transform"></i>
+                                <div>
+                                    <div class="font-medium text-gray-800">Contact IT Support</div>
+                                    <div class="text-sm text-gray-600">Request technical assistance</div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="admin-card p-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Security Settings</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Two-Factor Authentication</span>
+                            <button onclick="toggle2FA()" class="bg-green-500 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out">
+                                <span class="translate-x-5 inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Login Notifications</span>
+                            <button onclick="toggleLoginNotifications()" class="bg-green-500 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out">
+                                <span class="translate-x-5 inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Session Timeout</span>
+                            <select class="text-sm border border-gray-300 rounded px-2 py-1">
+                                <option>30 minutes</option>
+                                <option>1 hour</option>
+                                <option>2 hours</option>
+                                <option>4 hours</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="adminToast" class="hidden fixed top-4 right-4 bg-white border border-gray-200 rounded-lg shadow-xl p-4 max-w-sm z-50">
+        <div class="flex items-start">
+            <div class="flex-shrink-0">
+                <i id="adminToastIcon" class="fas fa-info-circle text-blue-500 mt-1"></i>
+            </div>
+            <div class="ml-3 flex-1">
+                <h4 id="adminToastTitle" class="font-semibold text-gray-800">Notification</h4>
+                <p id="adminToastMessage" class="text-sm text-gray-600 mt-1">Message content</p>
+            </div>
+            <button onclick="hideAdminToast()" class="ml-2 text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupAdminFormHandlers();
+        });
+
+        function setupAdminFormHandlers() {
+            const form = document.getElementById('adminProfileForm');
+            form.addEventListener('submit', handleAdminProfileUpdate);
+        }
+
+        async function handleAdminProfileUpdate(event) {
+            event.preventDefault();
+            
+            const saveBtn = document.getElementById('saveAdminBtn');
+            const originalText = saveBtn.innerHTML;
+            
+            try {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Updating...';
+                
+                const formData = new FormData(event.target);
+                const profileData = {};
+                
+                for (let [key, value] of formData.entries()) {
+                    if (value.trim()) {
+                        profileData[key] = value;
+                    }
+                }
+                
+                // Validate password change if provided
+                if (profileData.newPassword) {
+                    if (!profileData.currentPassword) {
+                        throw new Error('Current password is required to change password');
+                    }
+                    if (profileData.newPassword !== profileData.confirmPassword) {
+                        throw new Error('New passwords do not match');
+                    }
+                    if (profileData.newPassword.length < 12) {
+                        throw new Error('Admin password must be at least 12 characters long');
+                    }
+                }
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                showAdminToast('Success', 'Admin profile updated successfully!', 'success');
+                
+                // Clear password fields
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+                
+            } catch (error) {
+                console.error('Error updating admin profile:', error);
+                showAdminToast('Error', error.message || 'Failed to update admin profile', 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalText;
+            }
+        }
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const button = field.nextElementSibling.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                button.classList.remove('fa-eye');
+                button.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                button.classList.remove('fa-eye-slash');
+                button.classList.add('fa-eye');
+            }
+        }
+
+        function resetAdminForm() {
+            if (confirm('Are you sure you want to reset all changes?')) {
+                document.getElementById('adminProfileForm').reset();
+                showAdminToast('Reset', 'Admin form has been reset to original values', 'info');
+            }
+        }
+
+        function exportAdminData() {
+            const adminData = {
+                name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+                email: document.getElementById('officialEmail').value,
+                employeeId: document.getElementById('employeeId').value,
+                department: document.getElementById('department').value,
+                role: document.getElementById('role').value,
+                clearanceLevel: document.getElementById('clearanceLevel').value,
+                exportDate: new Date().toISOString(),
+                exportType: 'admin_profile'
+            };
+            
+            const blob = new Blob([JSON.stringify(adminData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `seza-admin-profile-${new Date().getTime()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showAdminToast('Export Complete', 'Admin profile data has been exported', 'success');
+        }
+
+        function viewAuditLog() {
+            // In a real application, this would navigate to the audit log page
+            showAdminToast('Audit Log', 'Opening audit log viewer...', 'info');
+            setTimeout(() => {
+                window.location.href = 'admin.html#audit';
+            }, 1500);
+        }
+
+        function requestSupportAccess() {
+            const supportRequest = {
+                adminId: document.getElementById('employeeId').value,
+                timestamp: new Date().toISOString(),
+                type: 'technical_support'
+            };
+            
+            showAdminToast('Support Request', 'IT support request has been submitted. You will be contacted within 1 hour.', 'info');
+        }
+
+        function toggle2FA() {
+            showAdminToast('2FA Settings', 'Two-factor authentication setting has been updated', 'success');
+        }
+
+        function toggleLoginNotifications() {
+            showAdminToast('Notifications', 'Login notification setting has been updated', 'success');
+        }
+
+        function showAdminToast(title, message, type = 'info') {
+            const toast = document.getElementById('adminToast');
+            const icon = document.getElementById('adminToastIcon');
+            const titleEl = document.getElementById('adminToastTitle');
+            const messageEl = document.getElementById('adminToastMessage');
+
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+
+            const iconMap = {
+                info: 'fas fa-info-circle text-blue-500',
+                success: 'fas fa-check-circle text-green-500',
+                warning: 'fas fa-exclamation-triangle text-yellow-500',
+                error: 'fas fa-times-circle text-red-500'
+            };
+
+            icon.className = iconMap[type] || iconMap.info;
+            
+            toast.classList.remove('hidden');
+            
+            setTimeout(hideAdminToast, 5000);
+        }
+
+        function hideAdminToast() {
+            document.getElementById('adminToast').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

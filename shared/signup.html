@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEZA Compliance Portal - Sign Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .signup-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .strength-indicator {
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .strength-weak { background-color: #ef4444; width: 33%; }
+        .strength-medium { background-color: #f59e0b; width: 66%; }
+        .strength-strong { background-color: #10b981; width: 100%; }
+        
+        /* Professional Icon System */
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 16px;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .input-wrapper:focus-within .input-icon {
+            color: #667eea;
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        .input-wrapper input:valid + .input-icon {
+            color: #10b981;
+        }
+        
+        .toggle-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 16px;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            z-index: 10;
+        }
+        
+        .toggle-icon:hover {
+            color: #667eea;
+            background-color: rgba(102, 126, 234, 0.1);
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        .toggle-icon:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            border-radius: 20px;
+        }
+        
+        .header-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .header-icon i {
+            color: white;
+            font-size: 28px;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .status-icon {
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            border-radius: 50%;
+            font-size: 12px;
+        }
+        
+        .status-icon.success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .status-icon.error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+        
+        .status-icon.info {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+        
+        /* Enhanced Button Icons */
+        .btn-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn-primary:hover .btn-icon,
+        .btn-secondary:hover .btn-icon {
+            transform: scale(1.1);
+        }
+        
+        /* Loading Spinner Enhancement */
+        .loading-spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Input Validation Icons */
+        .validation-icon {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border-radius: 50%;
+        }
+        
+        .validation-icon.valid {
+            display: flex;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .validation-icon.invalid {
+            display: flex;
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="signup-card rounded-2xl p-8 w-full max-w-lg">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="w-32 h-32 mx-auto mb-4 flex items-center justify-center">
+                <img src="Seza 1(1).png" alt="SEZA Logo" class="h-32 w-auto object-contain" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';">
+                <div class="header-icon" style="display: none;">
+                    <i class="fas fa-building"></i>
+                </div>
+            </div>
+            <h1 class="text-2xl font-bold gradient-text mb-2">Join SEZA Compliance Portal</h1>
+            <p class="text-gray-600">Create your account to get started</p>
+        </div>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="space-y-6">
+            <!-- Personal Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+                        First Name *
+                    </label>
+                    <div class="relative input-wrapper">
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName"
+                            required
+                            class="w-full px-4 py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                            placeholder="John"
+                        >
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="validation-icon" id="firstNameValidation">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+                        Last Name *
+                    </label>
+                    <div class="relative input-wrapper">
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName"
+                            required
+                            class="w-full px-4 py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                            placeholder="Doe"
+                        >
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="validation-icon" id="lastNameValidation">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                    Email Address *
+                </label>
+                <div class="relative input-wrapper">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        required
+                        class="w-full px-4 py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                        placeholder="john.doe@company.com"
+                    >
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="validation-icon" id="emailValidation">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Information -->
+            <div>
+                <label for="company" class="block text-sm font-medium text-gray-700 mb-2">
+                    Company Name *
+                </label>
+                <div class="relative input-wrapper">
+                    <input 
+                        type="text" 
+                        id="company" 
+                        name="company"
+                        required
+                        class="w-full px-4 py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                        placeholder="Your Company Ltd"
+                    >
+                    <div class="input-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="validation-icon" id="companyValidation">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                    Phone Number *
+                </label>
+                <div class="relative input-wrapper">
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone"
+                        required
+                        class="w-full px-4 py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                        placeholder="+254 700 000 000"
+                    >
+                    <div class="input-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="validation-icon" id="phoneValidation">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Username -->
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
+                    Username *
+                </label>
+                <div class="relative input-wrapper">
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username"
+                        required
+                        class="w-full px-4 py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                        placeholder="john.doe"
+                    >
+                    <div class="input-icon">
+                        <i class="fas fa-at"></i>
+                    </div>
+                    <div class="validation-icon" id="usernameValidation">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Username must be unique and contain only letters, numbers, dots, and underscores</p>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                    Password *
+                </label>
+                <div class="relative input-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password"
+                        required
+                        class="w-full px-4 py-3 pl-12 pr-16 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                        placeholder="Create a strong password"
+                    >
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="validation-icon" id="passwordValidation">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <button 
+                        type="button" 
+                        id="togglePassword"
+                        class="toggle-icon"
+                    >
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <!-- Password Strength Indicator -->
+                <div class="mt-2">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs text-gray-500">Password Strength:</span>
+                        <span id="strengthText" class="text-xs text-gray-500">Weak</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div id="strengthBar" class="strength-indicator strength-weak"></div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Password must be at least 8 characters with uppercase, lowercase, number, and special character</p>
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+                <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                    Confirm Password *
+                </label>
+                <div class="relative input-wrapper">
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword"
+                        required
+                        class="w-full px-4 py-3 pl-12 pr-16 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                        placeholder="Confirm your password"
+                    >
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="validation-icon" id="confirmPasswordValidation">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <button 
+                        type="button" 
+                        id="toggleConfirmPassword"
+                        class="toggle-icon"
+                    >
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div id="passwordMatch" class="mt-1 text-xs hidden">
+                    <span class="text-green-600 flex items-center">
+                        <div class="status-icon success">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        Passwords match
+                    </span>
+                </div>
+                <div id="passwordMismatch" class="mt-1 text-xs hidden">
+                    <span class="text-red-600 flex items-center">
+                        <div class="status-icon error">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        Passwords don't match
+                    </span>
+                </div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="flex items-start space-x-3">
+                <input 
+                    type="checkbox" 
+                    id="terms" 
+                    name="terms"
+                    required
+                    class="mt-1 h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                >
+                <label for="terms" class="text-sm text-gray-700">
+                    I agree to the <a href="#" class="text-blue-600 hover:text-blue-800 underline">Terms of Service</a> and 
+                    <a href="#" class="text-blue-600 hover:text-blue-800 underline">Privacy Policy</a> *
+                </label>
+            </div>
+
+            <!-- Newsletter Subscription -->
+            <div class="flex items-start space-x-3">
+                <input 
+                    type="checkbox" 
+                    id="newsletter" 
+                    name="newsletter"
+                    class="mt-1 h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                >
+                <label for="newsletter" class="text-sm text-gray-700">
+                    I would like to receive updates and newsletters about SEZA compliance
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+                type="submit" 
+                id="signupButton"
+                class="w-full btn-primary text-white py-3 px-4 rounded-lg font-medium focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            >
+                <div class="btn-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <span id="signupButtonText">Create Account</span>
+                <div id="signupSpinner" class="ml-2 hidden">
+                    <div class="loading-spinner"></div>
+                </div>
+            </button>
+
+            <!-- Alternative Login Button -->
+            <div class="text-center mt-4">
+                <button 
+                    type="button" 
+                    onclick="window.location.href='login.html'"
+                    class="btn-secondary py-2 px-6 rounded-lg font-medium transition-all duration-200 flex items-center justify-center mx-auto"
+                >
+                    <div class="btn-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    Already have an account? Sign In
+                </button>
+            </div>
+        </form>
+
+        <!-- Login Link -->
+        <div class="mt-6 text-center">
+            <p class="text-sm text-gray-600">
+                Already have an account? 
+                <a href="login.html" class="text-blue-600 hover:text-blue-800 font-medium">Sign in here</a>
+            </p>
+        </div>
+
+        <!-- Messages -->
+        <div id="messageContainer" class="mt-4"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        class SignupManager {
+            constructor() {
+                this.form = document.getElementById('signupForm');
+                this.signupButton = document.getElementById('signupButton');
+                this.signupButtonText = document.getElementById('signupButtonText');
+                this.signupSpinner = document.getElementById('signupSpinner');
+                this.messageContainer = document.getElementById('messageContainer');
+                this.passwordInput = document.getElementById('password');
+                this.confirmPasswordInput = document.getElementById('confirmPassword');
+                
+                this.setupEventListeners();
+                console.log('Signup manager initialized');
+            }
+
+            setupEventListeners() {
+                // Form submission
+                this.form.addEventListener('submit', (e) => this.handleSignup(e));
+                
+                // Password toggle buttons
+                document.getElementById('togglePassword').addEventListener('click', () => {
+                    this.togglePasswordVisibility('password', 'togglePassword');
+                });
+                
+                document.getElementById('toggleConfirmPassword').addEventListener('click', () => {
+                    this.togglePasswordVisibility('confirmPassword', 'toggleConfirmPassword');
+                });
+
+                // Password strength indicator
+                this.passwordInput.addEventListener('input', () => {
+                    this.updatePasswordStrength();
+                });
+
+                // Password match indicator
+                this.confirmPasswordInput.addEventListener('input', () => {
+                    this.checkPasswordMatch();
+                });
+
+                // Real-time validation with visual feedback
+                document.getElementById('firstName').addEventListener('input', (e) => {
+                    this.validateField('firstName', e.target.value.trim().length >= 2);
+                });
+
+                document.getElementById('lastName').addEventListener('input', (e) => {
+                    this.validateField('lastName', e.target.value.trim().length >= 2);
+                });
+
+                document.getElementById('company').addEventListener('input', (e) => {
+                    this.validateField('company', e.target.value.trim().length >= 2);
+                });
+
+                document.getElementById('phone').addEventListener('input', (e) => {
+                    this.validateField('phone', this.validatePhone(e.target.value));
+                });
+
+                document.getElementById('email').addEventListener('input', (e) => {
+                    this.validateField('email', this.validateEmailFormat(e.target.value));
+                });
+
+                document.getElementById('username').addEventListener('input', (e) => {
+                    this.validateField('username', this.validateUsernameFormat(e.target.value));
+                });
+
+                document.getElementById('password').addEventListener('input', (e) => {
+                    this.updatePasswordStrength();
+                    this.validateField('password', this.validatePasswordStrength(e.target.value));
+                });
+
+                document.getElementById('confirmPassword').addEventListener('input', (e) => {
+                    this.checkPasswordMatch();
+                    const password = document.getElementById('password').value;
+                    this.validateField('confirmPassword', password === e.target.value && password.length > 0);
+                });
+
+                document.getElementById('email').addEventListener('blur', () => {
+                    this.validateEmail();
+                });
+
+                document.getElementById('username').addEventListener('blur', () => {
+                    this.validateUsername();
+                });
+            }
+
+            validateField(fieldId, isValid) {
+                const validationIcon = document.getElementById(`${fieldId}Validation`);
+                const input = document.getElementById(fieldId);
+                
+                if (validationIcon) {
+                    if (isValid) {
+                        validationIcon.className = 'validation-icon valid';
+                        validationIcon.innerHTML = '<i class="fas fa-check"></i>';
+                        input.classList.remove('border-red-500');
+                        input.classList.add('border-green-500');
+                    } else {
+                        validationIcon.className = 'validation-icon invalid';
+                        validationIcon.innerHTML = '<i class="fas fa-times"></i>';
+                        input.classList.remove('border-green-500');
+                        if (input.value.length > 0) {
+                            input.classList.add('border-red-500');
+                        }
+                    }
+                }
+            }
+
+            validatePhone(phone) {
+                const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+            }
+
+            validateEmailFormat(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            validateUsernameFormat(username) {
+                const usernameRegex = /^[a-zA-Z0-9._]+$/;
+                return username.length >= 3 && usernameRegex.test(username);
+            }
+
+            validatePasswordStrength(password) {
+                let strength = 0;
+                if (password.length >= 8) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                return strength >= 4;
+            }
+
+            togglePasswordVisibility(inputId, buttonId) {
+                const passwordInput = document.getElementById(inputId);
+                const toggleButton = document.getElementById(buttonId);
+                const icon = toggleButton.querySelector('i');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+
+            updatePasswordStrength() {
+                const password = this.passwordInput.value;
+                const strengthBar = document.getElementById('strengthBar');
+                const strengthText = document.getElementById('strengthText');
+                
+                let strength = 0;
+                let text = 'Weak';
+                
+                // Check password criteria
+                if (password.length >= 8) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                // Update strength indicator
+                strengthBar.className = 'strength-indicator';
+                if (strength <= 2) {
+                    strengthBar.classList.add('strength-weak');
+                    text = 'Weak';
+                } else if (strength <= 4) {
+                    strengthBar.classList.add('strength-medium');
+                    text = 'Medium';
+                } else {
+                    strengthBar.classList.add('strength-strong');
+                    text = 'Strong';
+                }
+                
+                strengthText.textContent = text;
+            }
+
+            checkPasswordMatch() {
+                const password = this.passwordInput.value;
+                const confirmPassword = this.confirmPasswordInput.value;
+                const matchDiv = document.getElementById('passwordMatch');
+                const mismatchDiv = document.getElementById('passwordMismatch');
+                
+                if (confirmPassword.length === 0) {
+                    matchDiv.classList.add('hidden');
+                    mismatchDiv.classList.add('hidden');
+                    return;
+                }
+                
+                if (password === confirmPassword) {
+                    matchDiv.classList.remove('hidden');
+                    mismatchDiv.classList.add('hidden');
+                } else {
+                    matchDiv.classList.add('hidden');
+                    mismatchDiv.classList.remove('hidden');
+                }
+            }
+
+            validateEmail() {
+                const email = document.getElementById('email').value;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (email && !emailRegex.test(email)) {
+                    this.showFieldError('email', 'Please enter a valid email address');
+                    return false;
+                } else {
+                    this.clearFieldError('email');
+                    return true;
+                }
+            }
+
+            validateUsername() {
+                const username = document.getElementById('username').value;
+                const usernameRegex = /^[a-zA-Z0-9._]+$/;
+                
+                if (username && !usernameRegex.test(username)) {
+                    this.showFieldError('username', 'Username can only contain letters, numbers, dots, and underscores');
+                    return false;
+                } else if (username && username.length < 3) {
+                    this.showFieldError('username', 'Username must be at least 3 characters long');
+                    return false;
+                } else {
+                    this.clearFieldError('username');
+                    return true;
+                }
+            }
+
+            showFieldError(fieldId, message) {
+                const field = document.getElementById(fieldId);
+                field.classList.add('border-red-500');
+                
+                // Remove existing error message
+                const existingError = field.parentNode.querySelector('.field-error');
+                if (existingError) {
+                    existingError.remove();
+                }
+                
+                // Add new error message
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'field-error text-xs text-red-600 mt-1';
+                errorDiv.textContent = message;
+                field.parentNode.appendChild(errorDiv);
+            }
+
+            clearFieldError(fieldId) {
+                const field = document.getElementById(fieldId);
+                field.classList.remove('border-red-500');
+                
+                const existingError = field.parentNode.querySelector('.field-error');
+                if (existingError) {
+                    existingError.remove();
+                }
+            }
+
+            async handleSignup(event) {
+                event.preventDefault();
+                
+                // Validate form
+                if (!this.validateForm()) {
+                    return;
+                }
+
+                try {
+                    this.setLoading(true);
+                    this.clearMessages();
+                    
+                    // Collect form data
+                    const formData = new FormData(this.form);
+                    const userData = {
+                        firstName: formData.get('firstName'),
+                        lastName: formData.get('lastName'),
+                        email: formData.get('email'),
+                        company: formData.get('company'),
+                        phone: formData.get('phone'),
+                        username: formData.get('username'),
+                        password: formData.get('password'),
+                        newsletter: formData.get('newsletter') === 'on'
+                    };
+                    
+                    console.log('Attempting signup for:', userData.username);
+                    
+                    // Call API signup
+                    const response = await api.signup(userData);
+                    console.log('Signup response:', response);
+                    
+                    if (response.success) {
+                        // Show different message based on response
+                        if (response.emailSent) {
+                            this.showMessage('Account created successfully! Please check your email and click the verification link before logging in.', 'success');
+                            
+                            // Redirect to verification page with email parameter
+                            setTimeout(() => {
+                                window.location.href = `resend-verification.html?email=${encodeURIComponent(userData.email)}`;
+                            }, 3000);
+                        } else {
+                            this.showMessage('Account created successfully! You can now sign in.', 'success');
+                            
+                            // Redirect to login page
+                            setTimeout(() => {
+                                window.location.href = 'login.html?message=signup_success';
+                            }, 3000);
+                        }
+                    } else {
+                        this.showMessage(response.message || 'Signup failed', 'error');
+                    }
+                    
+                } catch (error) {
+                    console.error('Signup error:', error);
+                    this.showMessage(error.message || 'Signup failed. Please try again.', 'error');
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+
+            validateForm() {
+                let isValid = true;
+                
+                // Check required fields
+                const requiredFields = ['firstName', 'lastName', 'email', 'company', 'phone', 'username', 'password', 'confirmPassword'];
+                
+                requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (!field.value.trim()) {
+                        this.showFieldError(fieldId, 'This field is required');
+                        isValid = false;
+                    }
+                });
+                
+                // Validate email format
+                if (!this.validateEmail()) {
+                    isValid = false;
+                }
+                
+                // Validate username format
+                if (!this.validateUsername()) {
+                    isValid = false;
+                }
+                
+                // Check password strength
+                const password = this.passwordInput.value;
+                if (password.length < 8) {
+                    this.showFieldError('password', 'Password must be at least 8 characters long');
+                    isValid = false;
+                }
+                
+                // Check password match
+                if (password !== this.confirmPasswordInput.value) {
+                    this.showFieldError('confirmPassword', 'Passwords do not match');
+                    isValid = false;
+                }
+                
+                // Check terms acceptance
+                if (!document.getElementById('terms').checked) {
+                    this.showMessage('Please accept the Terms of Service and Privacy Policy', 'error');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+
+            setLoading(loading) {
+                this.signupButton.disabled = loading;
+                if (loading) {
+                    this.signupButtonText.textContent = 'Creating Account...';
+                    this.signupSpinner.classList.remove('hidden');
+                } else {
+                    this.signupButtonText.textContent = 'Create Account';
+                    this.signupSpinner.classList.add('hidden');
+                }
+            }
+
+            showMessage(message, type = 'info') {
+                const messageDiv = document.createElement('div');
+                const bgColor = {
+                    success: 'bg-green-50 border-green-200 text-green-800',
+                    error: 'bg-red-50 border-red-200 text-red-800',
+                    info: 'bg-blue-50 border-blue-200 text-blue-800'
+                };
+                
+                const iconType = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle';
+                const iconClass = type === 'success' ? 'success' : type === 'error' ? 'error' : 'info';
+                
+                messageDiv.className = `border-l-4 p-4 rounded-lg ${bgColor[type] || bgColor.info} mb-4`;
+                messageDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="status-icon ${iconClass}">
+                            <i class="fas fa-${iconType}"></i>
+                        </div>
+                        <span class="font-medium">${message}</span>
+                    </div>
+                `;
+                
+                this.messageContainer.innerHTML = '';
+                this.messageContainer.appendChild(messageDiv);
+                
+                // Auto-hide after 8 seconds for success messages
+                if (type === 'success') {
+                    setTimeout(() => {
+                        if (messageDiv.parentElement) {
+                            messageDiv.remove();
+                        }
+                    }, 8000);
+                }
+            }
+
+            clearMessages() {
+                this.messageContainer.innerHTML = '';
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Signup page loaded');
+            new SignupManager();
+        });
+    </script>
+</body>
+</html>

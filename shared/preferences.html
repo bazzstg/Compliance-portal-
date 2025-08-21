@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEZA Compliance Portal - Preferences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #cbd5e1 50%, #94a3b8 75%, #64748b 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="%23e2e8f0" stroke-width="0.5" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .preferences-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 50%, #4338ca 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #3b82f6;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .preference-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .preference-item:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <nav class="bg-white bg-opacity-95 backdrop-blur-lg shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="history.back()" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-arrow-left text-gray-600"></i>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <img src="Seza 1(1).png" alt="SEZA Logo" class="h-8 w-auto" onerror="this.onerror=null;this.src='https://placehold.co/32x32/1e40af/FFFFFF?text=SEZA';">
+                        <h1 class="text-xl font-bold gradient-text">Preferences</h1>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='dashboard'" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        <i class="fas fa-home mr-2"></i>Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 py-8 relative z-10">
+        <!-- Notifications Preferences -->
+        <div class="preferences-card p-8 mb-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-bell text-blue-600 mr-3"></i>Notification Preferences
+            </h3>
+            
+            <div class="space-y-6">
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Email Notifications</h4>
+                            <p class="text-gray-600 text-sm">Receive notifications about compliance updates via email</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="emailNotifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">SMS Notifications</h4>
+                            <p class="text-gray-600 text-sm">Get urgent compliance alerts via SMS</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="smsNotifications">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Browser Notifications</h4>
+                            <p class="text-gray-600 text-sm">Show notifications in your browser</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="browserNotifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Weekly Digest</h4>
+                            <p class="text-gray-600 text-sm">Receive a weekly summary of compliance activities</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="weeklyDigest" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Display Preferences -->
+        <div class="preferences-card p-8 mb-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-desktop text-blue-600 mr-3"></i>Display Preferences
+            </h3>
+            
+            <div class="space-y-6">
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Dark Mode</h4>
+                            <p class="text-gray-600 text-sm">Use dark theme for better viewing in low light</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="darkMode">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Compact View</h4>
+                            <p class="text-gray-600 text-sm">Show more content by reducing spacing</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="compactView">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <label for="language" class="block text-lg font-semibold text-gray-800 mb-2">Language</label>
+                    <select id="language" class="w-full md:w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                        <option value="en">English</option>
+                        <option value="sw">Swahili</option>
+                        <option value="fr">French</option>
+                        <option value="ar">Arabic</option>
+                    </select>
+                    <p class="text-gray-600 text-sm mt-2">Choose your preferred language for the interface</p>
+                </div>
+                
+                <div class="preference-item">
+                    <label for="timezone" class="block text-lg font-semibold text-gray-800 mb-2">Timezone</label>
+                    <select id="timezone" class="w-full md:w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                        <option value="Africa/Nairobi">Africa/Nairobi (EAT)</option>
+                        <option value="UTC">UTC</option>
+                        <option value="Africa/Cairo">Africa/Cairo (EET)</option>
+                        <option value="Africa/Johannesburg">Africa/Johannesburg (SAST)</option>
+                    </select>
+                    <p class="text-gray-600 text-sm mt-2">Set your local timezone for accurate timestamps</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy & Security -->
+        <div class="preferences-card p-8 mb-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-shield-alt text-blue-600 mr-3"></i>Privacy & Security
+            </h3>
+            
+            <div class="space-y-6">
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Two-Factor Authentication</h4>
+                            <p class="text-gray-600 text-sm">Add an extra layer of security to your account</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="twoFactorAuth">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Session Timeout</h4>
+                            <p class="text-gray-600 text-sm">Automatically log out after period of inactivity</p>
+                        </div>
+                        <select id="sessionTimeout" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                            <option value="15">15 minutes</option>
+                            <option value="30" selected>30 minutes</option>
+                            <option value="60">1 hour</option>
+                            <option value="120">2 hours</option>
+                            <option value="0">Never</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Activity Logging</h4>
+                            <p class="text-gray-600 text-sm">Keep a log of your account activities</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="activityLogging" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Data Sharing</h4>
+                            <p class="text-gray-600 text-sm">Allow sharing anonymized data for service improvement</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dataSharing">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compliance Preferences -->
+        <div class="preferences-card p-8 mb-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-clipboard-check text-blue-600 mr-3"></i>Compliance Preferences
+            </h3>
+            
+            <div class="space-y-6">
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Auto-Save Drafts</h4>
+                            <p class="text-gray-600 text-sm">Automatically save form progress</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoSaveDrafts" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Reminder Notifications</h4>
+                            <p class="text-gray-600 text-sm">Get reminders for upcoming compliance deadlines</p>
+                        </div>
+                        <select id="reminderTiming" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                            <option value="1">1 day before</option>
+                            <option value="3">3 days before</option>
+                            <option value="7" selected>1 week before</option>
+                            <option value="14">2 weeks before</option>
+                            <option value="0">Disabled</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-800">Export Format</h4>
+                            <p class="text-gray-600 text-sm">Default format for data exports</p>
+                        </div>
+                        <select id="exportFormat" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                            <option value="pdf">PDF</option>
+                            <option value="excel" selected>Excel (XLSX)</option>
+                            <option value="csv">CSV</option>
+                            <option value="json">JSON</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="preferences-card p-8">
+            <div class="flex justify-between items-center">
+                <button onclick="resetToDefaults()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                    <i class="fas fa-undo mr-2"></i>Reset to Defaults
+                </button>
+                
+                <div class="flex space-x-4">
+                    <button onclick="window.location.href='dashboard'" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="savePreferences()" id="saveBtn" class="btn-primary text-white px-6 py-3 rounded-lg font-medium transition-all duration-200">
+                        <i class="fas fa-save mr-2"></i>Save Preferences
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-4 right-4 bg-white border border-gray-200 rounded-lg shadow-xl p-4 max-w-sm z-50">
+        <div class="flex items-start">
+            <div class="flex-shrink-0">
+                <i id="toastIcon" class="fas fa-info-circle text-blue-500 mt-1"></i>
+            </div>
+            <div class="ml-3 flex-1">
+                <h4 id="toastTitle" class="font-semibold text-gray-800">Notification</h4>
+                <p id="toastMessage" class="text-sm text-gray-600 mt-1">Message content</p>
+            </div>
+            <button onclick="hideToast()" class="ml-2 text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPreferences();
+            setupEventListeners();
+            applyActivePreferences();
+        });
+
+        function loadPreferences() {
+            try {
+                const savedPrefs = localStorage.getItem('seza_preferences');
+                if (savedPrefs) {
+                    const preferences = JSON.parse(savedPrefs);
+                    
+                    // Load notification preferences
+                    document.getElementById('emailNotifications').checked = preferences.emailNotifications !== false;
+                    document.getElementById('smsNotifications').checked = preferences.smsNotifications || false;
+                    document.getElementById('browserNotifications').checked = preferences.browserNotifications !== false;
+                    document.getElementById('weeklyDigest').checked = preferences.weeklyDigest !== false;
+                    
+                    // Load display preferences
+                    document.getElementById('darkMode').checked = preferences.darkMode || false;
+                    document.getElementById('compactView').checked = preferences.compactView || false;
+                    document.getElementById('language').value = preferences.language || 'en';
+                    document.getElementById('timezone').value = preferences.timezone || 'Africa/Nairobi';
+                    
+                    // Load security preferences
+                    document.getElementById('twoFactorAuth').checked = preferences.twoFactorAuth || false;
+                    document.getElementById('sessionTimeout').value = preferences.sessionTimeout || '30';
+                    document.getElementById('activityLogging').checked = preferences.activityLogging !== false;
+                    document.getElementById('dataSharing').checked = preferences.dataSharing || false;
+                    
+                    // Load compliance preferences
+                    document.getElementById('autoSaveDrafts').checked = preferences.autoSaveDrafts !== false;
+                    document.getElementById('reminderTiming').value = preferences.reminderTiming || '7';
+                    document.getElementById('exportFormat').value = preferences.exportFormat || 'excel';
+                }
+            } catch (error) {
+                console.error('Error loading preferences:', error);
+                showToast('Error', 'Failed to load preferences', 'error');
+            }
+        }
+
+        function setupEventListeners() {
+            // Add change listeners for immediate feedback
+            const toggles = document.querySelectorAll('input[type="checkbox"]');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    handlePreferenceChange(this.id, this.checked);
+                });
+            });
+
+            // Add listeners for select dropdowns
+            const selects = document.querySelectorAll('select');
+            selects.forEach(select => {
+                select.addEventListener('change', function() {
+                    handlePreferenceChange(this.id, this.value);
+                });
+            });
+        }
+
+        function handlePreferenceChange(preferenceId, value) {
+            // Apply preferences immediately when changed
+            switch(preferenceId) {
+                case 'darkMode':
+                    toggleDarkMode(value);
+                    break;
+                case 'compactView':
+                    toggleCompactView(value);
+                    break;
+                case 'language':
+                    changeLanguage(value);
+                    break;
+                case 'emailNotifications':
+                    toggleEmailNotifications(value);
+                    break;
+                case 'browserNotifications':
+                    toggleBrowserNotifications(value);
+                    break;
+                case 'sessionTimeout':
+                    setSessionTimeout(value);
+                    break;
+                case 'twoFactorAuth':
+                    toggle2FA(value);
+                    break;
+                default:
+                    // Auto-save preference change
+                    autoSavePreference(preferenceId, value);
+                    break;
+            }
+        }
+
+        function toggleDarkMode(enabled) {
+            const body = document.body;
+            const cards = document.querySelectorAll('.preferences-card');
+            
+            if (enabled) {
+                body.style.background = 'linear-gradient(135deg, #1e293b 0%, #334155 25%, #475569 50%, #64748b 75%, #94a3b8 100%)';
+                cards.forEach(card => {
+                    card.style.background = 'rgba(30, 41, 59, 0.95)';
+                    card.style.color = '#f1f5f9';
+                    // Update text colors for dark mode
+                    const textElements = card.querySelectorAll('h3, h4, p, label');
+                    textElements.forEach(el => {
+                        if (el.tagName === 'H3' || el.tagName === 'H4') {
+                            el.style.color = '#f1f5f9';
+                        } else {
+                            el.style.color = '#cbd5e1';
+                        }
+                    });
+                });
+                showToast('Dark Mode', 'Dark theme activated - easier on the eyes!', 'success');
+            } else {
+                body.style.background = 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #cbd5e1 50%, #94a3b8 75%, #64748b 100%)';
+                cards.forEach(card => {
+                    card.style.background = 'rgba(255, 255, 255, 0.98)';
+                    card.style.color = '';
+                    // Reset text colors
+                    const textElements = card.querySelectorAll('h3, h4, p, label');
+                    textElements.forEach(el => {
+                        el.style.color = '';
+                    });
+                });
+                showToast('Light Mode', 'Light theme activated - clean and professional!', 'info');
+            }
+            
+            // Apply to navigation as well
+            const nav = document.querySelector('nav');
+            if (enabled) {
+                nav.style.background = 'rgba(30, 41, 59, 0.95)';
+                nav.style.color = '#f1f5f9';
+            } else {
+                nav.style.background = '';
+                nav.style.color = '';
+            }
+        }
+
+        function toggleCompactView(enabled) {
+            const preferenceItems = document.querySelectorAll('.preference-item');
+            
+            if (enabled) {
+                preferenceItems.forEach(item => {
+                    item.style.padding = '1rem';
+                });
+                document.documentElement.style.setProperty('--content-spacing', '1rem');
+                showToast('Compact View', 'Interface condensed for more content visibility', 'info');
+            } else {
+                preferenceItems.forEach(item => {
+                    item.style.padding = '1.5rem';
+                });
+                document.documentElement.style.setProperty('--content-spacing', '2rem');
+                showToast('Standard View', 'Interface restored to standard spacing', 'info');
+            }
+        }
+
+        function changeLanguage(language) {
+            const languageMap = {
+                'en': 'English',
+                'sw': 'Kiswahili',
+                'fr': 'Français',
+                'ar': 'العربية'
+            };
+            
+            // Store language preference
+            localStorage.setItem('seza_language', language);
+            
+            // In a real app, this would reload the interface with new language
+            showToast('Language Changed', `Interface language set to ${languageMap[language]}`, 'success');
+            
+            // Show language-specific message
+            if (language === 'sw') {
+                setTimeout(() => {
+                    showToast('Lugha', 'Lugha imebadilishwa kuwa Kiswahili', 'info');
+                }, 2000);
+            }
+        }
+
+        function toggleEmailNotifications(enabled) {
+            if (enabled) {
+                // Request email permission (mock)
+                showToast('Email Notifications', 'Email notifications enabled - you\'ll receive updates via email', 'success');
+            } else {
+                showToast('Email Notifications', 'Email notifications disabled', 'info');
+            }
+        }
+
+        function toggleBrowserNotifications(enabled) {
+            if (enabled) {
+                // Request browser notification permission
+                if ("Notification" in window) {
+                    if (Notification.permission === "granted") {
+                        new Notification("SEZA Compliance Portal", {
+                            body: "Browser notifications are now enabled!",
+                            icon: "Seza 1(1).png"
+                        });
+                        showToast('Browser Notifications', 'Browser notifications enabled successfully', 'success');
+                    } else if (Notification.permission !== "denied") {
+                        Notification.requestPermission().then(function (permission) {
+                            if (permission === "granted") {
+                                new Notification("SEZA Compliance Portal", {
+                                    body: "Browser notifications are now enabled!",
+                                    icon: "Seza 1(1).png"
+                                });
+                                showToast('Browser Notifications', 'Browser notifications enabled successfully', 'success');
+                            } else {
+                                // Uncheck the toggle if permission denied
+                                document.getElementById('browserNotifications').checked = false;
+                                showToast('Permission Denied', 'Browser notification permission was denied', 'warning');
+                            }
+                        });
+                    } else {
+                        // Uncheck the toggle if notifications blocked
+                        document.getElementById('browserNotifications').checked = false;
+                        showToast('Notifications Blocked', 'Browser notifications are blocked. Please enable them in your browser settings.', 'error');
+                    }
+                } else {
+                    // Uncheck if not supported
+                    document.getElementById('browserNotifications').checked = false;
+                    showToast('Not Supported', 'Browser notifications are not supported in this browser', 'error');
+                }
+            } else {
+                showToast('Browser Notifications', 'Browser notifications disabled', 'info');
+            }
+        }
+
+        function setSessionTimeout(minutes) {
+            const timeoutMap = {
+                '15': '15 minutes',
+                '30': '30 minutes', 
+                '60': '1 hour',
+                '120': '2 hours',
+                '0': 'Never'
+            };
+            
+            // Store timeout preference
+            localStorage.setItem('seza_session_timeout', minutes);
+            
+            if (minutes !== '0') {
+                // Set up auto-logout timer (simplified version)
+                if (window.sessionTimer) {
+                    clearTimeout(window.sessionTimer);
+                }
+                
+                window.sessionTimer = setTimeout(() => {
+                    if (confirm('Your session is about to expire due to inactivity. Continue working?')) {
+                        setSessionTimeout(minutes); // Reset timer
+                    } else {
+                        window.location.href = 'login.html';
+                    }
+                }, parseInt(minutes) * 60 * 1000);
+            }
+            
+            showToast('Session Timeout', `Session timeout set to ${timeoutMap[minutes]}`, 'info');
+        }
+
+        function toggle2FA(enabled) {
+            if (enabled) {
+                // Mock 2FA setup process
+                const qrCode = 'JBSWY3DPEHPK3PXP'; // Mock QR code
+                showToast('2FA Setup', 'Two-factor authentication setup initiated. In a real app, you would scan a QR code.', 'info');
+                
+                setTimeout(() => {
+                    const code = prompt('Enter the 6-digit code from your authenticator app (demo - enter "123456"):');
+                    if (code === '123456') {
+                        showToast('2FA Enabled', 'Two-factor authentication successfully enabled!', 'success');
+                        localStorage.setItem('seza_2fa_enabled', 'true');
+                    } else {
+                        document.getElementById('twoFactorAuth').checked = false;
+                        showToast('2FA Failed', 'Invalid code. Two-factor authentication setup cancelled.', 'error');
+                    }
+                }, 2000);
+            } else {
+                if (confirm('Are you sure you want to disable two-factor authentication? This will make your account less secure.')) {
+                    localStorage.setItem('seza_2fa_enabled', 'false');
+                    showToast('2FA Disabled', 'Two-factor authentication has been disabled', 'warning');
+                } else {
+                    document.getElementById('twoFactorAuth').checked = true;
+                }
+            }
+        }
+
+        function autoSavePreference(preferenceId, value) {
+            // Auto-save non-critical preferences
+            const preferences = JSON.parse(localStorage.getItem('seza_preferences') || '{}');
+            preferences[preferenceId] = value;
+            preferences.lastUpdated = new Date().toISOString();
+            localStorage.setItem('seza_preferences', JSON.stringify(preferences));
+            
+            // Show subtle feedback for auto-saved preferences
+            if (preferenceId === 'weeklyDigest') {
+                showToast('Weekly Digest', value ? 'Weekly digest emails enabled' : 'Weekly digest emails disabled', 'info');
+            } else if (preferenceId === 'autoSaveDrafts') {
+                showToast('Auto-Save', value ? 'Draft auto-saving enabled' : 'Draft auto-saving disabled', 'info');
+            }
+        }
+
+        function applyActivePreferences() {
+            // Apply preferences that are currently enabled
+            const preferences = JSON.parse(localStorage.getItem('seza_preferences') || '{}');
+            
+            // Apply dark mode if enabled
+            if (document.getElementById('darkMode').checked) {
+                toggleDarkMode(true);
+            }
+            
+            // Apply compact view if enabled
+            if (document.getElementById('compactView').checked) {
+                toggleCompactView(true);
+            }
+            
+            // Apply session timeout
+            const sessionTimeout = document.getElementById('sessionTimeout').value;
+            if (sessionTimeout && sessionTimeout !== '30') {
+                setSessionTimeout(sessionTimeout);
+            }
+            
+            // Check for browser notification permission
+            if (document.getElementById('browserNotifications').checked && "Notification" in window) {
+                if (Notification.permission === "default") {
+                    // Reset to unchecked if permission not granted
+                    document.getElementById('browserNotifications').checked = false;
+                }
+            }
+            
+            // Apply language setting
+            const language = document.getElementById('language').value;
+            if (language && language !== 'en') {
+                const languageStored = localStorage.getItem('seza_language');
+                if (languageStored === language) {
+                    // Language was previously set, show confirmation
+                    const languageMap = {
+                        'sw': 'Kiswahili',
+                        'fr': 'Français', 
+                        'ar': 'العربية'
+                    };
+                    setTimeout(() => {
+                        showToast('Language Active', `Interface language: ${languageMap[language]}`, 'info');
+                    }, 1000);
+                }
+            }
+            
+            // Show active 2FA status
+            if (localStorage.getItem('seza_2fa_enabled') === 'true') {
+                document.getElementById('twoFactorAuth').checked = true;
+                setTimeout(() => {
+                    showToast('2FA Active', 'Two-factor authentication is enabled', 'success');
+                }, 2000);
+            }
+        }
+
+        async function savePreferences() {
+            const saveBtn = document.getElementById('saveBtn');
+            const originalText = saveBtn.innerHTML;
+            
+            try {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+                
+                const preferences = {
+                    // Notification preferences
+                    emailNotifications: document.getElementById('emailNotifications').checked,
+                    smsNotifications: document.getElementById('smsNotifications').checked,
+                    browserNotifications: document.getElementById('browserNotifications').checked,
+                    weeklyDigest: document.getElementById('weeklyDigest').checked,
+                    
+                    // Display preferences
+                    darkMode: document.getElementById('darkMode').checked,
+                    compactView: document.getElementById('compactView').checked,
+                    language: document.getElementById('language').value,
+                    timezone: document.getElementById('timezone').value,
+                    
+                    // Security preferences
+                    twoFactorAuth: document.getElementById('twoFactorAuth').checked,
+                    sessionTimeout: document.getElementById('sessionTimeout').value,
+                    activityLogging: document.getElementById('activityLogging').checked,
+                    dataSharing: document.getElementById('dataSharing').checked,
+                    
+                    // Compliance preferences
+                    autoSaveDrafts: document.getElementById('autoSaveDrafts').checked,
+                    reminderTiming: document.getElementById('reminderTiming').value,
+                    exportFormat: document.getElementById('exportFormat').value,
+                    
+                    // Metadata
+                    lastUpdated: new Date().toISOString()
+                };
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Save to localStorage
+                localStorage.setItem('seza_preferences', JSON.stringify(preferences));
+                
+                showToast('Success', 'Preferences saved successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error saving preferences:', error);
+                showToast('Error', 'Failed to save preferences', 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalText;
+            }
+        }
+
+        function resetToDefaults() {
+            if (confirm('Are you sure you want to reset all preferences to their default values?')) {
+                // Clear saved preferences
+                localStorage.removeItem('seza_preferences');
+                
+                // Reset form to defaults
+                document.getElementById('emailNotifications').checked = true;
+                document.getElementById('smsNotifications').checked = false;
+                document.getElementById('browserNotifications').checked = true;
+                document.getElementById('weeklyDigest').checked = true;
+                
+                document.getElementById('darkMode').checked = false;
+                document.getElementById('compactView').checked = false;
+                document.getElementById('language').value = 'en';
+                document.getElementById('timezone').value = 'Africa/Nairobi';
+                
+                document.getElementById('twoFactorAuth').checked = false;
+                document.getElementById('sessionTimeout').value = '30';
+                document.getElementById('activityLogging').checked = true;
+                document.getElementById('dataSharing').checked = false;
+                
+                document.getElementById('autoSaveDrafts').checked = true;
+                document.getElementById('reminderTiming').value = '7';
+                document.getElementById('exportFormat').value = 'excel';
+                
+                // Reset dark mode
+                document.body.classList.remove('dark');
+                
+                showToast('Reset Complete', 'All preferences have been reset to defaults', 'info');
+            }
+        }
+
+        function showToast(title, message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            const titleEl = document.getElementById('toastTitle');
+            const messageEl = document.getElementById('toastMessage');
+
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+
+            const iconMap = {
+                info: 'fas fa-info-circle text-blue-500',
+                success: 'fas fa-check-circle text-green-500',
+                warning: 'fas fa-exclamation-triangle text-yellow-500',
+                error: 'fas fa-times-circle text-red-500'
+            };
+
+            icon.className = iconMap[type] || iconMap.info;
+            
+            toast.classList.remove('hidden');
+            
+            setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

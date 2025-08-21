@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification - SEZA Compliance Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .logo-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+        
+        .logo-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            font-size: 2rem;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full mx-auto p-6">
+        <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+            <!-- Logo -->
+            <div class="logo-container mb-6">
+                <img id="sezaLogo" 
+                     src="/images/seza-logo.png" 
+                     alt="SEZA Logo" 
+                     class="w-full h-full object-contain rounded-full"
+                     style="display: none;"
+                     onload="this.style.display='block'; document.getElementById('logoFallback').style.display='none';">
+                <div id="logoFallback" class="logo-fallback">
+                    SEZA
+                </div>
+            </div>
+            
+            <!-- Email Verification Section -->
+            <div class="mb-6">
+                <div class="pulse-animation mb-4">
+                    <i class="fas fa-envelope-circle-check text-6xl text-blue-500"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800 mb-2">Verify Your Email</h1>
+                <p class="text-gray-600 mb-4">
+                    We sent a verification email to your email address. Please check your inbox and click the verification link.
+                </p>
+            </div>
+            
+            <!-- Resend Verification Form -->
+            <div class="border-t pt-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Didn't receive the email?</h3>
+                
+                <form id="resendForm" class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                            Email Address
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email"
+                                required
+                                class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300"
+                                placeholder="Enter your email address"
+                            >
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        id="resendButton"
+                        class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        <span id="resendButtonText">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Resend Verification Email
+                        </span>
+                        <span id="resendSpinner" class="hidden">
+                            <i class="fas fa-spinner fa-spin mr-2"></i>
+                            Sending...
+                        </span>
+                    </button>
+                </form>
+                
+                <!-- Message Container -->
+                <div id="messageContainer" class="mt-4"></div>
+                
+                <!-- Alternative Actions -->
+                <div class="mt-6 pt-4 border-t">
+                    <p class="text-sm text-gray-600 mb-3">Already verified your email?</p>
+                    <a href="login.html" class="inline-block text-blue-600 hover:text-blue-800 underline">
+                        <i class="fas fa-sign-in-alt mr-1"></i>
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Help Section -->
+        <div class="mt-6 text-center text-sm text-gray-500">
+            <p class="mb-2">
+                <i class="fas fa-info-circle mr-1"></i>
+                Check your spam folder if you don't see the email
+            </p>
+            <p>&copy; 2024 SEZA Compliance Portal. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        class ResendVerification {
+            constructor() {
+                this.form = document.getElementById('resendForm');
+                this.emailInput = document.getElementById('email');
+                this.resendButton = document.getElementById('resendButton');
+                this.resendButtonText = document.getElementById('resendButtonText');
+                this.resendSpinner = document.getElementById('resendSpinner');
+                this.messageContainer = document.getElementById('messageContainer');
+                
+                this.setupEventListeners();
+                this.populateEmailFromURL();
+            }
+
+            setupEventListeners() {
+                this.form.addEventListener('submit', (e) => this.handleResend(e));
+            }
+
+            populateEmailFromURL() {
+                // Check if email is provided in URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const email = urlParams.get('email');
+                if (email) {
+                    this.emailInput.value = email;
+                }
+            }
+
+            async handleResend(event) {
+                event.preventDefault();
+                
+                const email = this.emailInput.value.trim();
+                
+                if (!email) {
+                    this.showMessage('Please enter your email address', 'error');
+                    return;
+                }
+
+                if (!this.isValidEmail(email)) {
+                    this.showMessage('Please enter a valid email address', 'error');
+                    return;
+                }
+
+                try {
+                    this.setLoading(true);
+                    this.clearMessages();
+                    
+                    console.log('Resending verification email for:', email);
+                    
+                    const response = await fetch('/api/auth/resend-verification', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        this.showMessage(data.message, 'success');
+                        
+                        // Show additional instructions
+                        setTimeout(() => {
+                            this.showMessage(
+                                'If you still don\'t receive the email, please check your spam folder or contact support.',
+                                'info'
+                            );
+                        }, 3000);
+                    } else {
+                        this.showMessage(data.error || 'Failed to resend verification email', 'error');
+                    }
+                    
+                } catch (error) {
+                    console.error('Resend verification error:', error);
+                    this.showMessage('Network error. Please try again.', 'error');
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+
+            isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            setLoading(loading) {
+                this.resendButton.disabled = loading;
+                if (loading) {
+                    this.resendButtonText.classList.add('hidden');
+                    this.resendSpinner.classList.remove('hidden');
+                } else {
+                    this.resendButtonText.classList.remove('hidden');
+                    this.resendSpinner.classList.add('hidden');
+                }
+            }
+
+            showMessage(message, type = 'info') {
+                const messageDiv = document.createElement('div');
+                const bgColor = {
+                    success: 'bg-green-100 border-green-400 text-green-700',
+                    error: 'bg-red-100 border-red-400 text-red-700',
+                    info: 'bg-blue-100 border-blue-400 text-blue-700'
+                };
+                
+                const icon = {
+                    success: 'check-circle',
+                    error: 'exclamation-circle',
+                    info: 'info-circle'
+                };
+                
+                messageDiv.className = `border-l-4 p-4 rounded ${bgColor[type] || bgColor.info}`;
+                messageDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-${icon[type] || icon.info} mr-2"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                this.messageContainer.innerHTML = '';
+                this.messageContainer.appendChild(messageDiv);
+                
+                // Auto-hide after 8 seconds for success messages
+                if (type === 'success') {
+                    setTimeout(() => {
+                        if (messageDiv.parentElement) {
+                            messageDiv.remove();
+                        }
+                    }, 8000);
+                }
+            }
+
+            clearMessages() {
+                this.messageContainer.innerHTML = '';
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            new ResendVerification();
+        });
+    </script>
+</body>
+</html>

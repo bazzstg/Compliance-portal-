@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEZA Compliance Return Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/api.js"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f3f4f6; /* Light gray background for the page */
+            color: #374151; /* Default text color */
+        }
+       
+        table {
+            border-collapse: collapse; /* Ensures borders are neat */
+            width: 100%; /* Tables take full width */
+        }
+        th, td {
+            border: 1px solid #e5e7eb; /* Light gray border for table cells */
+            padding: 8px; /* Padding within cells */
+            text-align: left; /* Align text to the left */
+        }
+        th {
+            background-color: #f9fafb; /* Very light gray for table headers */
+            font-weight: 600; /* Medium bold for table headers */
+        }
+        .section-title {
+            border-bottom: 2px solid #6b7280; /* Gray border for section titles */
+            padding-bottom: 8px; /* Space below section title text */
+            margin-bottom: 16px; /* Space below section title border */
+        }
+        .form-step {
+            display: none; /* Hide all steps initially */
+        }
+        .form-step-active {
+            display: block; /* Show active step */
+        }
+        /* Progress Bar Styles */
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 1.5rem;
+            background-color: #3b82f6; /* Blue progress */
+            width: 0%; /* Initial width */
+            text-align: center;
+            line-height: 1.5rem;
+            color: white;
+            font-weight: bold;
+            transition: width 0.3s ease-in-out;
+        }
+        .step-indicator-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .step-indicator {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: #d1d5db; /* Gray for inactive steps */
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid #d1d5db;
+            transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+        }
+        .step-indicator-active {
+            background-color: #3b82f6; /* Blue for active step */
+            border-color: #2563eb;
+            color: white;
+        }
+        .step-indicator-completed {
+            background-color: #10b981; /* Green for completed steps */
+            border-color: #059669;
+            color: white;
+        }
+        /* Message Area Styles */
+        #formMessage {
+            margin-top: 1rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            display: none; /* Hidden by default */
+        }
+        #formMessage.success {
+            background-color: #d1fae5; /* Green-100 */
+            color: #065f46; /* Green-800 */
+            border: 1px solid #6ee7b7; /* Green-300 */
+        }
+        #formMessage.error {
+            background-color: #fee2e2; /* Red-100 */
+            color: #991b1b; /* Red-800 */
+            border: 1px solid #fca5a5; /* Red-300 */
+        }
+        #formMessage.loading {
+            background-color: #dbeafe; /* Blue-100 */
+            color: #1d4ed8; /* Blue-700 */
+            border: 1px solid #93c5fd; /* Blue-300 */
+        }
+        #formMessage.loading {
+            background-color: #e0e7ff; /* Indigo-100 */
+            color: #3730a3; /* Indigo-800 */
+            border: 1px solid #a5b4fc; /* Indigo-300 */
+        }
+        .delete-row-btn {
+            background-color: #fee2e2; /* Red-100 */
+            color: #991b1b; /* Red-800 */
+            border: 1px solid #fca5a5; /* Red-300 */
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
+        }
+        .delete-row-btn:hover {
+            background-color: #fecaca; /* Red-200 */
+        }
+        .add-row-btn {
+            background-color: #d1fae5; /* Green-100 */
+            color: #065f46; /* Green-800 */
+            border: 1px solid #6ee7b7; /* Green-300 */
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+        }
+        .add-row-btn:hover {
+            background-color: #a7f3d0; /* Green-200 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8 lg:p-12">
+    <div class="max-w-6xl mx-auto bg-white p-6 sm:p-8 md:p-10 rounded-lg shadow-xl">
+        <header class="flex flex-col sm:flex-row justify-between items-center mb-8 pb-4 border-b-2 border-gray-300">
+            <div class="text-center sm:text-left mb-4 sm:mb-0">
+                <img src="../shared/seza-logo.png" alt="SEZA Logo" class="mx-auto sm:mx-0 mb-2 rounded" style="max-width: 100px; height: auto;" onerror="this.onerror=null;this.src='https://placehold.co/100x50/EBF4FF/3B82F6?text=Logo+Error';">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">SPECIAL ECONOMIC ZONES AUTHORITY</h1>
+                <p class="text-sm text-gray-600">Old Mutual Tower, 8th Floor, Upper Hill Road</p>
+                <p class="text-sm text-gray-600">P.O. Box 23722-00100, GPO, Nairobi, Kenya</p>
+                <p class="text-sm text-gray-600">Tel: +254 20 7863971 | Email: info@sezauthority.go.ke | Website: www.sezauthority.go.ke</p>
+            </div>
+            <div class="text-center sm:text-right">
+                <h2 class="text-xl sm:text-2xl font-semibold text-gray-700">SEZA COMPLIANCE RETURN FORM</h2>
+                <p class="text-xs text-gray-500 mt-2">PURSUANT TO THE PROVISIONS OF THE SPECIAL ECONOMIC ZONES ACT NO 16 OF 2015, SPECIAL ECONOMIC ZONES REGULATIONS 2016, AND THE SEZ LICENSE CONDITIONS</p>
+                <p class="text-xs text-gray-500 mt-1">The information provided shall be treated as confidential. Any data used will comply with the provisions of the Data Protection Act, No. 24 of 2019.</p>
+            </div>
+        </header>
+
+        <div class="step-indicator-container">
+            <div class="step-indicator" id="step-indicator-1">1</div>
+            <div class="step-indicator" id="step-indicator-2">2</div>
+            <div class="step-indicator" id="step-indicator-3">3</div>
+            <div class="step-indicator" id="step-indicator-4">4</div>
+            <div class="step-indicator" id="step-indicator-5">5</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar">0%</div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar">0%</div>
+        </div>
+
+        <form id="complianceForm">
+            <div class="form-step" id="step-1">
+                <section class="mb-8 p-4 bg-blue-50 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-bold text-blue-800 mb-4 section-title"> GENERAL INSTRUCTIONS</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><span class="font-semibold">Accuracy:</span> Ensure all information provided is accurate and up to date. Incomplete or incorrect submissions may lead to delays or rejection.</li>
+                        <li><span class="font-semibold">Attachments:</span> Where additional space is required, attach supporting documents and reference them in the relevant sections.</li>
+                        <li><span class="font-semibold">Submission Deadline:</span> The form must be submitted by the 10th day following the end of the reporting quarter.</li>
+                        <li><span class="font-semibold">Final Submission:</span> Ensure that the form is Signed by: CEO/Authorized Representative, the Company Stamp: Mandatory.</li>
+                    </ul>
+                </section>
+        
+                <section class="mb-8 p-4 bg-blue-50 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-bold text-blue-800 mb-4 section-title">SPECIFIC INSTRUCTIONS</h3>
+                    <h4 class="text-md font-semibold text-blue-700 mb-2">PART A: QUARTERLY REPORTING SECTION</h4>
+                    <p class="text-gray-700">2. Licensed business activities as per the license issued</p>
+                    <ul class="list-disc list-inside ml-4 space-y-1 text-gray-700">
+                        <li><span class="font-semibold">2.1. Business Activities Under SEZ License:</span> List all goods/services, brief descriptions, and units of measure (e.g., tons, sq. meters).</li>
+                        <li><span class="font-semibold">2.2. Cumulative Investment Value:</span> Capital Expenditure (Capex) and Operational Expenditure (Opex) for the quarter.</li>
+                        <li><span class="font-semibold">2.3. Employment Opportunities by Staff Categories:</span> Permanent, Term Contract, Casual (Local & Expatriate), Breakdown by Technical & Non-Technical roles, Total Jobs Created (cumulative + new hires).</li>
+                        <li><span class="font-semibold">2.4. Company Turnover/Sales:</span> Indicate Exports & Imports and local sales and purchases- Populate and attach an additional list of all exports, imports, and the local purchases indicating the country, product type, volume of exports (kgs, metric tonnes, pieces, dozes) and the value in Kshs.</li>
+                    </ul>
+                    <p class="text-gray-700 mt-2">3. Operational Compliance Checklist, the Evaluation Items (1–21):</p>
+                    <ul class="list-disc list-inside ml-4 space-y-1 text-gray-700">
+                        <li>Tick <span class="font-semibold">Yes (Y)</span> or <span class="font-semibold">No (N)</span> for each requirement.</li>
+                        <li>If <span class="font-semibold">No</span>, provide an explanation in <span class="font-semibold">Comments</span>.</li>
+                        <li>Attach supporting documents (e.g., licenses, payrolls, NSSF receipts).</li>
+                    </ul>
+                    <h4 class="text-md font-semibold text-blue-700 mt-4 mb-2">PART B: ADDITIONAL INFORMATION FOR SEZ DEVELOPERS/OPERATORS</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1 text-gray-700">
+                        <li><span class="font-semibold">4.1 Investors Onboarded:</span> List new investors during the quarter and cumulative totals.</li>
+                        <li><span class="font-semibold">4.2 Zone Infrastructure Development:</span> fill in the Status if it’s (Planning/Ongoing/Finalized):
+                            <ul class="list-circle list-inside ml-4">
+                                <li>For Ongoing, specify % completion.</li>
+                                <li>Update on roads, buildings, utilities, etc.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h4 class="text-md font-semibold text-blue-700 mt-4 mb-2">PART C: ANNUAL REPORTING SECTION (This part should only be filled during the 4th quarter (April-June 30th))</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1 text-gray-700">
+                        <li><span class="font-semibold">5. Shareholding Information:</span> Attach a <span class="font-semibold">certificate of shareholding</span> (not older than 6 months).</li>
+                        <li><span class="font-semibold">6. Financial Data (Audited Accounts):</span> Provide start and end dates of the financial year and submit audited financial statements.</li>
+                    </ul>
+                    <h4 class="text-md font-semibold text-blue-700 mt-4 mb-2">PART D: SUPPLEMENTARY ANNUAL REPORTING SECTION (NOT USED IN EVALUATION OF COMPLIANCE)</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1 text-gray-700">
+                        <li><span class="font-semibold">7. Demand/Utilization of Zone Utilities:</span> Report on <span class="font-semibold">electricity, water, telecom usage</span> (units & cost).</li>
+                        <li><span class="font-semibold">8. ESG Sustainability Compliance:</span> Describe initiatives for <span class="font-semibold">carbon footprint reduction, waste management (EMCA compliance), and social governance</span>.</li>
+                        <li><span class="font-semibold">9. Comments/Suggestions:</span> Provide feedback on <span class="font-semibold">challenges faced</span> or <span class="font-semibold">regulatory improvements</span>.</li>
+                    </ul>
+                </section>
+        
+                <section class="mb-8 p-4 border rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 section-title">1. General Information</h3>
+        
+                    <label class="block text-md font-semibold text-gray-700 mb-2">License Details</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="licenseeName" class="block text-sm font-medium text-gray-700">Name of Licensee:</label>
+                            <input type="text" id="licenseeName" name="licenseeName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="licenseNo" class="block text-sm font-medium text-gray-700">License No:</label>
+                            <input type="text" id="licenseNo" name="licenseNo" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="dateLicensed" class="block text-sm font-medium text-gray-700">Date Licensed:</label>
+                            <input type="date" id="dateLicensed" name="dateLicensed" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="otherLicenses" class="block text-sm font-medium text-gray-700">Other Licenses held:</label>
+                            <input type="text" id="otherLicenses" name="otherLicenses" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="domiciledZone" class="block text-sm font-medium text-gray-700">Domiciled Zone:</label>
+                            <input type="text" id="domiciledZone" name="domiciledZone" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+        
+                    <h4 class="text-md font-semibold text-gray-700 mb-2">Financial Year Under Review (Tick against appropriate quarter)</h4>
+                    <div class="flex flex-col space-y-2 mb-6">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="q1" name="financialQuarter" value="q1" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="q1" class="ml-2 block text-sm text-gray-700">Quarter One (1st July – 30th Sep)</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="q2" name="financialQuarter" value="q2" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="q2" class="ml-2 block text-sm text-gray-700">Quarter Two (1st Oct – 31st Dec)</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="q3" name="financialQuarter" value="q3" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="q3" class="ml-2 block text-sm text-gray-700">Quarter Three (1st Jan – 31st Mar)</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="q4" name="financialQuarter" value="q4" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="q4" class="ml-2 block text-sm text-gray-700">Quarter Four (1st Apr – 30th Jun)</label>
+                        </div>
+                    </div>
+        
+                    <h4 class="text-md font-semibold text-gray-700 mb-2">Location and Address Details</h4>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Physical Address</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="zone" class="block text-sm font-medium text-gray-700">Zone:</label>
+                            <input type="text" id="zone" name="zone" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="streetRoad" class="block text-sm font-medium text-gray-700">Street/Road:</label>
+                            <input type="text" id="streetRoad" name="streetRoad" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="lrNo" class="block text-sm font-medium text-gray-700">LR No.:</label>
+                            <input type="text" id="lrNo" name="lrNo" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="floorNo" class="block text-sm font-medium text-gray-700">Floor No.:</label>
+                            <input type="text" id="floorNo" name="floorNo" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="roomNo" class="block text-sm font-medium text-gray-700">Room No.:</label>
+                            <input type="text" id="roomNo" name="roomNo" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="buildingName" class="block text-sm font-medium text-gray-700">Name of Building:</label>
+                            <input type="text" id="buildingName" name="buildingName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+        
+                    <h4 class="text-md font-semibold text-gray-700 mb-2">Postal Address</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                                <div>
+                            <label for="postalCode" class="block text-sm font-medium text-gray-700">Postal Code:</label>
+                            <input type="text" id="postalCode" name="postalCode" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" readonly>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="postOfficeTown" class="block text-sm font-medium text-gray-700">Post Office Town:</label>
+                            <input type="text" id="postOfficeTown" name="postOfficeTown" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" readonly>
+                        </div>
+                    </div>;
+        
+                    <h4 class="text-md font-semibold text-gray-700 mb-2">Phone Contacts</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="telNo" class="block text-sm font-medium text-gray-700">Tel. No.:</label>
+                            <input type="tel" id="telNo" name="telNo" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="mobileNo" class="block text-sm font-medium text-gray-700">Mobile No.:</label>
+                            <input type="tel" id="mobileNo" name="mobileNo" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="anotherTelNo" class="block text-sm font-medium text-gray-700">Another Tel No (s).:</label>
+                            <input type="tel" id="anotherTelNo" name="anotherTelNo" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+        
+                    <h4 class="text-md font-semibold text-gray-700 mb-2">Email and Web Address</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="emailAddress" class="block text-sm font-medium text-gray-700">Email Address:</label>
+                            <input type="email" id="emailAddress" name="emailAddress" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="webAddress" class="block text-sm font-medium text-gray-700">Web Address:</label>
+                            <input type="url" id="webAddress" name="webAddress" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+        
+                    <h4 class="text-md font-semibold text-gray-700 mb-2">Contact details</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="ceoNameTitle" class="block text-sm font-medium text-gray-700">Name and Title of Chief Executive Officer (CEO):</label>
+                            <input type="text" id="ceoNameTitle" name="ceoNameTitle" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="contactPersonName" class="block text-sm font-medium text-gray-700">Name of contact person:</label>
+                            <input type="text" id="contactPersonName" name="contactPersonName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="designation" class="block text-sm font-medium text-gray-700">Designation:</label>
+                            <input type="text" id="designation" name="designation" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="landline" class="block text-sm font-medium text-gray-700">Telephone Landline:</label>
+                            <input type="tel" id="landline" name="landline" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="contactMobile" class="block text-sm font-medium text-gray-700">Mobile:</label>
+                            <input type="tel" id="contactMobile" name="contactMobile" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="contactEmail" class="block text-sm font-medium text-gray-700">Email:</label>
+                            <input type="email" id="contactEmail" name="contactEmail" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="contactSignature" class="block text-sm font-medium text-gray-700">Signature of submitting contact person:</label>
+                            <input type="text" id="contactSignature" name="contactSignature" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="contactDate" class="block text-sm font-medium text-gray-700">Date:</label>
+                            <input type="date" id="contactDate" name="contactDate" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+        
+                    <div class="flex items-center mb-6">
+                        <p class="text-sm font-medium text-gray-700 mr-4">Did any of the address information change during the quarter? (Please tick as appropriate)</p>
+                        <div class="flex items-center mr-4">
+                            <input type="radio" id="addressChangeYes" name="addressChange" value="Yes" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label for="addressChangeYes" class="ml-2 text-sm text-gray-700">Yes</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="addressChangeNo" name="addressChange" value="No" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                            <label for="addressChangeNo" class="ml-2 text-sm text-gray-700">No</label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="form-step" id="step-2">
+                <section class="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 section-title">Instructions (Recap)</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>This form has provision for both quarterly and annual compliance reporting.</li>
+                        <li>Please provide information in the space provided, you may insert additional rows and attach additional pages as required.</li>
+                        <li>Please provide information as accurately as possible and fill all fields required. Please provide an explanation for fields where you may not have relevant information.</li>
+                    </ul>
+                </section>
+        
+                <section class="mb-8 p-4 border rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 section-title">PART A: QUARTERLY REPORTING SECTION</h3>
+                    <p class="text-sm text-gray-600 mb-4">(Information to be submitted at the end of every Quarter)</p>
+        
+                    <div class="mb-6">
+                        <label for="quarterlyReport" class="block text-md font-semibold text-gray-700 mb-2">Quarterly Report Narrative</label>
+                        <textarea id="quarterlyReport" name="quarterlyReport" rows="6" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your quarterly report here..."></textarea>
+                    </div>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2"> 2. BUSINESS ACTIVITIES PROVIDED UNDER THE SEZ LICENSE</h4>
+                    <h5 class="text-md font-semibold text-gray-600 mb-2">Goods and Services Provided Under This License</h5>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">S/No.</th>
+                                    <th class="py-2 px-4">Goods And Services Provided</th>
+                                    <th class="py-2 px-4">Brief Description</th>
+                                    <th class="py-2 px-4">Output Unit of Measure (Including Size of Space Constructed, Volume of Goods Manufactured Or Traded)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" name="goodsServices[0][sno]" class="w-full border-none p-1" value="1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[0][provided]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[0][description]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[0][unitMeasure]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" name="goodsServices[1][sno]" class="w-full border-none p-1" value="2"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[1][provided]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[1][description]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[1][unitMeasure]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" name="goodsServices[2][sno]" class="w-full border-none p-1" value="3"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[2][provided]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[2][description]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[2][unitMeasure]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" name="goodsServices[3][sno]" class="w-full border-none p-1" value="4"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[3][provided]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[3][description]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[3][unitMeasure]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" name="goodsServices[4][sno]" class="w-full border-none p-1" value="5"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[4][provided]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[4][description]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="goodsServices[4][unitMeasure]" class="w-full border-none p-1"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">Cumulative Investment value</h4>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">S/No.</th>
+                                    <th class="py-2 px-4">Type of Investment</th>
+                                    <th class="py-2 px-4">Cumulative Investment as at the end of preceding quarter</th>
+                                    <th class="py-2 px-4">Amount Invested During the reporting quarter</th>
+                                    <th class="py-2 px-4">Cumulative investment at the end of the reporting quarter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4">1.</td>
+                                    <td class="py-2 px-4">Capital Expenditure (Capex)</td>
+                                    <td class="py-2 px-4"><input type="number" name="investment[capex][preceding]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="investment[capex][current]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="investment[capex][cumulative]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">2.</td>
+                                    <td class="py-2 px-4">Operational Expenditure Opex</td>
+                                    <td class="py-2 px-4"><input type="number" name="investment[opex][preceding]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="investment[opex][current]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="investment[opex][cumulative]" class="w-full border-none p-1"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">Employment Opportunities</h4>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="py-2 px-4">STAFF CATEGORY</th>
+                                    <th colspan="2" class="py-2 px-4">Cumulative jobs during last quarter</th>
+                                    <th colspan="2" class="py-2 px-4">New Jobs onboarded during the quarter</th>
+                                    <th colspan="2" class="py-2 px-4">Total Jobs</th>
+                                </tr>
+                                <tr>
+                                    <th class="py-2 px-4">LOCAL (KENYAN CITIZENS)</th>
+                                    <th class="py-2 px-4">EXPATRIATES</th>
+                                    <th class="py-2 px-4">Male</th>
+                                    <th class="py-2 px-4">Female</th>
+                                    <th class="py-2 px-4">Male</th>
+                                    <th class="py-2 px-4">Female</th>
+                                </tr>
+                                <tr>
+                                    <th class="py-2 px-4"></th> <th class="py-2 px-4">Male</th>
+                                    <th class="py-2 px-4">Female</th>
+                                    <th class="py-2 px-4"></th> <th class="py-2 px-4"></th> <th class="py-2 px-4"></th> <th class="py-2 px-4"></th> </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4 font-semibold">Technical</td>
+                                    <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> </tr>
+                                <tr>
+                                    <td class="py-2 px-4 pl-8">Permanent</td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][permanent][local_male_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][permanent][local_female_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][permanent][expat_male_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][permanent][expat_female_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][permanent][total_male]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][permanent][total_female]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4 pl-8">Term Contract</td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][term][local_male_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][term][local_female_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][term][expat_male_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][term][expat_female_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][term][total_male]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][term][total_female]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4 pl-8">Casual</td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][casual][local_male_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][casual][local_female_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][casual][expat_male_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][casual][expat_female_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][casual][total_male]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[technical][casual][total_female]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4 font-semibold">Non-Technical</td>
+                                     <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> </tr>
+                                <tr>
+                                    <td class="py-2 px-4 pl-8">Permanent</td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][permanent][local_male_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][permanent][local_female_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][permanent][expat_male_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][permanent][expat_female_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][permanent][total_male]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][permanent][total_female]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4 pl-8">Term Contract</td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][term][local_male_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][term][local_female_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][term][expat_male_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][term][expat_female_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][term][total_male]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][term][total_female]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4 pl-8">Casual</td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][casual][local_male_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][casual][local_female_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][casual][expat_male_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][casual][expat_female_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][casual][total_male]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[non_technical][casual][total_female]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td class="py-2 px-4">TOTAL</td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[total][local_male_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[total][local_female_cumulative]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[total][expat_male_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[total][expat_female_new]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[total][total_male]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="employment[total][total_female]" class="w-full border-none p-1"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-6">*Provide an additional breakdown of this list divided into Top Management, Office Administrators, supervisory & Technicians, Production & general workers and their Qualifications and any other classification.</p>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">Company Turnover/Sales</h4>
+                    <h5 class="text-md font-semibold text-gray-600 mb-2">Exports to Foreign Markets</h5>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md" id="exportsTable">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">No.</th>
+                                    <th class="py-2 px-4">Goods and Services</th>
+                                    <th class="py-2 px-4">Units</th>
+                                    <th class="py-2 px-4">Price</th>
+                                    <th class="py-2 px-4">Total</th>
+                                    <th class="py-2 px-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="1" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="exports[0][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[0][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[0][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[0][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="2" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="exports[1][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[1][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[1][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[1][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="3" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="exports[2][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[2][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[2][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="exports[2][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td colspan="4" class="py-2 px-4 text-right">Subtotal</td>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1" id="exportsSubtotal" name="exportsSubtotal" readonly></td>
+                                    <td class="py-2 px-4"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                         <div class="mt-2 mb-4 text-right">
+                            <button type="button" class="add-row-btn" data-table-id="exportsTable" data-name-prefix="exports">Add Row</button>
+                        </div>
+                    </div>
+                   
+                    <h5 class="text-md font-semibold text-gray-600 mb-2">Domestic Sales (EAC Markets)</h5>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md" id="domesticSalesTable">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">No.</th>
+                                    <th class="py-2 px-4">Goods and Services</th>
+                                    <th class="py-2 px-4">Units</th>
+                                    <th class="py-2 px-4">Price</th>
+                                    <th class="py-2 px-4">Total</th>
+                                    <th class="py-2 px-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="1" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="domesticSales[0][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[0][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[0][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[0][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="2" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="domesticSales[1][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[1][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[1][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[1][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="3" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="domesticSales[2][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[2][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[2][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="domesticSales[2][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td colspan="4" class="py-2 px-4 text-right">Subtotal</td>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1" id="domesticSalesSubtotal" name="domesticSalesSubtotal" readonly></td>
+                                    <td class="py-2 px-4"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2 mb-4 text-right">
+                            <button type="button" class="add-row-btn" data-table-id="domesticSalesTable" data-name-prefix="domesticSales">Add Row</button>
+                        </div>
+                    </div>
+        
+                    <div class="flex justify-end font-bold text-lg text-gray-800 mb-6">
+                        <label for="quarterlyTurnover" class="mr-2">QUARTERLY TURNOVER (Exports+ Domestic Sales (EAC Markets)):</label>
+                        <input type="number" id="quarterlyTurnover" name="quarterlyTurnover" class="border border-gray-300 rounded-md shadow-sm p-2 w-48 focus:ring-blue-500 focus:border-blue-500" readonly>
+                    </div>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">Imports and Local Purchases</h4>
+                    <h5 class="text-md font-semibold text-gray-600 mb-2">Imports from Foreign markets</h5>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md" id="importsTable">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">No.</th>
+                                    <th class="py-2 px-4">Goods and Services</th>
+                                    <th class="py-2 px-4">Units</th>
+                                    <th class="py-2 px-4">Price</th>
+                                    <th class="py-2 px-4">Total</th>
+                                    <th class="py-2 px-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="1" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="imports[0][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[0][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[0][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[0][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="2" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="imports[1][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[1][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[1][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[1][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="3" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="imports[2][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[2][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[2][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="imports[2][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td colspan="4" class="py-2 px-4 text-right">Subtotal</td>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1" id="importsSubtotal" name="importsSubtotal" readonly></td>
+                                    <td class="py-2 px-4"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2 mb-4 text-right">
+                            <button type="button" class="add-row-btn" data-table-id="importsTable" data-name-prefix="imports">Add Row</button>
+                        </div>
+                    </div>
+        
+                    <h5 class="text-md font-semibold text-gray-600 mb-2">Local Purchases from Domestic Markets (EAC Markets)</h5>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md" id="localPurchasesTable">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">No.</th>
+                                    <th class="py-2 px-4">Goods and Services</th>
+                                    <th class="py-2 px-4">Units</th>
+                                    <th class="py-2 px-4">Price</th>
+                                    <th class="py-2 px-4">Total</th>
+                                    <th class="py-2 px-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="1" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="localPurchases[0][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[0][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[0][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[0][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="2" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="localPurchases[1][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[1][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[1][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[1][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="3" readonly></td>
+                                    <td class="py-2 px-4"><input type="text" name="localPurchases[2][goods]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[2][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[2][price]" class="w-full border-none p-1 price"></td>
+                                    <td class="py-2 px-4"><input type="number" name="localPurchases[2][total]" class="w-full border-none p-1 total" readonly></td>
+                                    <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td colspan="4" class="py-2 px-4 text-right">Subtotal</td>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1" id="localPurchasesSubtotal" name="localPurchasesSubtotal" readonly></td>
+                                    <td class="py-2 px-4"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2 mb-4 text-right">
+                            <button type="button" class="add-row-btn" data-table-id="localPurchasesTable" data-name-prefix="localPurchases">Add Row</button>
+                        </div>
+                    </div>
+                                   
+                    <div class="flex justify-end font-bold text-lg text-gray-800 mb-6">
+                        <label for="totalInputs" class="mr-2">TOTAL INPUTS (Imports from Foreign+ Local Purchases from Domestic Markets (EAC Markets)):</label>
+                        <input type="number" id="totalInputs" name="totalInputs" class="border border-gray-300 rounded-md shadow-sm p-2 w-48 focus:ring-blue-500 focus:border-blue-500" readonly>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-6">*Populate and attach an additional list of all exports, imports, and the local purchases indicating the country, product type, volume of exports (kgs, metric tonnes, pieces, dozes) and the value in Kshs.</p>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">3. Operational compliance checklist</h4>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">NO.</th>
+                                    <th class="py-2 px-4">EVALUATION ITEM</th>
+                                    <th class="py-2 px-4">Compliant (Y/N)</th>
+                                    <th class="py-2 px-4">DOCUMENT REQUIRED</th>
+                                    <th class="py-2 px-4">COMMENTS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4">1.</td>
+                                    <td class="py-2 px-4">Valid SEZ license</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[0][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[0][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[0][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">2.</td>
+                                    <td class="py-2 px-4">Valid customs appointment of the business premises</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[1][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[1][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[1][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">3.</td>
+                                    <td class="py-2 px-4">Valid Building and occupational certificates</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[2][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[2][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[2][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">4.</td>
+                                    <td class="py-2 px-4">Records of goods under the enterprise as per the gazetted customs guidelines- (Stock Management System)</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[3][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[3][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[3][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">5.</td>
+                                    <td class="py-2 px-4">records of all receipts, delivery notes and removals including raw materials during the quarter</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[4][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[4][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[4][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">6.</td>
+                                    <td class="py-2 px-4">Payroll for the last three months</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[5][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[5][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[5][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">7.</td>
+                                    <td class="py-2 px-4">Receipts for NITA for the last three months</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[6][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[6][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[6][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">8.</td>
+                                    <td class="py-2 px-4">Receipts for NSSF for the last three months</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[7][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[7][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[7][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">9.</td>
+                                    <td class="py-2 px-4">Receipts for PAYE for the last three months</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[8][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[8][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[8][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">10.</td>
+                                    <td class="py-2 px-4">Receipts for SHIF or any other Insurance cover for employees for the last three months</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[9][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[9][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[9][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">11.</td>
+                                    <td class="py-2 px-4">Valid DOSH Registration</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[10][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[10][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[10][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">12.</td>
+                                    <td class="py-2 px-4">OSHA Committee minutes</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[11][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[11][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[11][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">13.</td>
+                                    <td class="py-2 px-4">Evidence of Fire Marshal and Fire teams</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[12][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[12][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[12][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">14.</td>
+                                    <td class="py-2 px-4">Evidence of First Aid training & List of First Aiders</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[13][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[13][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[13][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">15.</td>
+                                    <td class="py-2 px-4">Current Environmental Audit</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[14][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[14][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[14][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">16.</td>
+                                    <td class="py-2 px-4">Evidence of Annual, Maternity and Paternity leave</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[15][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[15][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[15][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">17.</td>
+                                    <td class="py-2 px-4">Evidence of workplace on Non-Discrimination and Harassment</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[16][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[16][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[16][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">18.</td>
+                                    <td class="py-2 px-4">Evidence of workplace Policy on HIV & Aids</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[17][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[17][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[17][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">19.</td>
+                                    <td class="py-2 px-4">Evidence of Work Injury Benefits (WIBA)</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[18][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[18][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[18][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">20.</td>
+                                    <td class="py-2 px-4">Other relevant permits including, Public Health, Pharmacy and Poisons Board, AFA and HCDA etc.</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[19][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[19][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[19][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">21.</td>
+                                    <td class="py-2 px-4">Any other relevant information</td>
+                                    <td class="py-2 px-4">
+                                        <select name="compliance[20][compliant]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[20][document]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="text" name="compliance[20][comments]" class="w-full border-none p-1"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div class="form-step" id="step-3">
+                 <section class="mb-8 p-4 border rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 section-title">PART B: Additional information to be to be filled by SEZ developers and operators</h3>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">4. SHAREHOLDING INFORMATION.</h4> <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">No.</th>
+                                    <th class="py-2 px-4">SHAREHOLDING</th> <th class="py-2 px-4">Cumulative No. of investors onboarded as at the end of preceding quarter in acres</th>
+                                    <th class="py-2 px-4">Number of investors onboarded during the quarter</th>
+                                    <th class="py-2 px-4">Total number of investors in the zone at the end of reporting quarter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4">1.</td>
+                                    <td class="py-2 px-4">Enterprises</td>
+                                    <td class="py-2 px-4"><input type="number" name="shareholding[enterprises][cumulative_preceding]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="shareholding[enterprises][onboarded_current]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="shareholding[enterprises][total_current]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">2.</td>
+                                    <td class="py-2 px-4">Others</td>
+                                    <td class="py-2 px-4"><input type="number" name="shareholding[others][cumulative_preceding]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="shareholding[others][onboarded_current]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="shareholding[others][total_current]" class="w-full border-none p-1"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">Infrastructure Development</h4>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">S/No.</th>
+                                    <th class="py-2 px-4">Infrastructure development Stage</th>
+                                    <th class="py-2 px-4">Status</th>
+                                    <th class="py-2 px-4">NOTE: If “Ongoing,” state the percentage of its development)</th>
+                                    <th class="py-2 px-4">Cumulative % Completion rate of zone infrastructure development as at the end of preceding quarter in acres</th>
+                                    <th class="py-2 px-4">% of infrastructure development during the reporting quarter</th>
+                                    <th class="py-2 px-4">Cumulative % Completion rate of zone infrastructure development at the end of quarter in acres</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4">1.</td>
+                                    <td class="py-2 px-4">Any Changes in Project implementation including the phased implementation plans, land use and project designs</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[0][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[0][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[0][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[0][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[0][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">2.</td>
+                                    <td class="py-2 px-4">Zone Access roads</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[1][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[1][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[1][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[1][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[1][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">3.</td>
+                                    <td class="py-2 px-4">Administrative building(s) including One Stop Shop office</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[2][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[2][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[2][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[2][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[2][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">4.</td>
+                                    <td class="py-2 px-4">Customs warehouse</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[3][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[3][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[3][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[3][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[3][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">5.</td>
+                                    <td class="py-2 px-4">Customs gatehouse (at the Designated entry and exit gate)</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[4][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[4][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[4][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[4][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[4][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">6.</td>
+                                    <td class="py-2 px-4">Weighbridge</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[5][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[5][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[5][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[5][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[5][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">7.</td>
+                                    <td class="py-2 px-4">Floodlights</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[6][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[6][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[6][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[6][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[6][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">8.</td>
+                                    <td class="py-2 px-4">Ready Built-Up common user facilities such as Factory/Warehouse Premises, Commercial spaces etc.</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[7][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[7][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[7][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[7][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[7][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">9.</td>
+                                    <td class="py-2 px-4">Boundary Wall</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[8][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[8][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[8][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[8][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[8][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">10.</td>
+                                    <td class="py-2 px-4">Waste Water Reticulation, drainage, and Sewage Treatment plant</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[9][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[9][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[9][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[9][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[9][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">11.</td>
+                                    <td class="py-2 px-4">Water Supply Reticulation</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[10][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[10][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[10][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[10][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[10][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">12.</td>
+                                    <td class="py-2 px-4">Electricity Connectivity and reticulation</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[11][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[11][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[11][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[11][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[11][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">13.</td>
+                                    <td class="py-2 px-4">Electricity Sub-station</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[12][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[12][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[12][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[12][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[12][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">14.</td>
+                                    <td class="py-2 px-4">Port and Airstrip If Any</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[13][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[13][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[13][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[13][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[13][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">15.</td>
+                                    <td class="py-2 px-4">Others, If Any, Give Details.</td>
+                                    <td class="py-2 px-4">
+                                        <select name="infra[14][status]" class="w-full border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">Select Status</option>
+                                            <option value="Planning">Planning</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Finalized">Finalized</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[14][percentage_ongoing]" class="w-full border-none p-1" placeholder="%"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[14][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[14][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[14][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td colspan="2" class="py-2 px-4 text-right">TOTAL</td>
+                                    <td class="py-2 px-4"></td> <td class="py-2 px-4"></td> <td class="py-2 px-4"><input type="number" name="infra[total][cumulative_preceding_acres]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[total][current_quarter_dev]" class="w-full border-none p-1"></td>
+                                    <td class="py-2 px-4"><input type="number" name="infra[total][cumulative_current_acres]" class="w-full border-none p-1"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div class="form-step" id="step-4">
+                <section class="mb-8 p-4 border rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 section-title">PART C: ANNUAL REPORTING SECTION</h3>
+                    <p class="text-sm text-gray-600 mb-4">(Information to be submitted at the end of the Quarter ending 30th June)</p>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">5. SHAREHOLDING INFORMATION</h4>
+                    <p class="mb-4 text-gray-700">Please attach a copy of the current certificate of shareholding (Not more than 6 months old).</p>
+                    <div class="mb-4">
+                        <label for="shareholdingCertificate" class="block text-sm font-medium text-gray-700">Upload Shareholding Certificate (PDF, JPG, PNG):</label>
+                        <input type="file" id="shareholdingCertificate" name="shareholdingCertificate" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    </div>
+
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">6. FINANCIAL DATA (Audited Accounts)</h4>
+                    <p class="mb-4 text-gray-700">Specify the start and end dates of your firm’s fiscal year below.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="fiscalYearStartDate" class="block text-sm font-medium text-gray-700">Financial Year Start Date:</label>
+                            <input type="date" id="fiscalYearStartDate" name="fiscalYearStartDate" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="fiscalYearEndDate" class="block text-sm font-medium text-gray-700">End Date:</label>
+                            <input type="date" id="fiscalYearEndDate" name="fiscalYearEndDate" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                     <div class="mb-4">
+                        <label for="auditedAccounts" class="block text-sm font-medium text-gray-700">Upload Audited Financial Statements (PDF, JPG, PNG):</label>
+                        <input type="file" id="auditedAccounts" name="auditedAccounts" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    </div>
+                </section>
+        
+                <section class="mb-8 p-4 border rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 section-title">PART D: SUPPLEMENTARY ANNUAL REPORTING SECTION</h3>
+                    <p class="text-sm text-gray-600 mb-4">(NOT USED IN EVALUATION OF COMPLIANCE)</p>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">7. Demand/Utilization of the zone utilities</h4>
+                    <div class="overflow-x-auto mb-6"> 
+                        <table class="min-w-full bg-white rounded-md" id="utilitiesTable">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4">Utility</th>
+                                    <th class="py-2 px-4">Units consumed</th>
+                                    <th class="py-2 px-4">Cost</th>
+                                    <th class="py-2 px-4">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="py-2 px-4">Electricity</td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[electricity][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[electricity][cost]" class="w-full border-none p-1 cost"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[electricity][total]" class="w-full border-none p-1 total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">Water</td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[water][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[water][cost]" class="w-full border-none p-1 cost"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[water][total]" class="w-full border-none p-1 total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">Telecommunication</td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[telecom][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[telecom][cost]" class="w-full border-none p-1 cost"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[telecom][total]" class="w-full border-none p-1 total" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4">Others (Specify) <input type="text" name="utilities[others_specify_name]" placeholder="Specify utility" class="ml-2 p-1 border rounded"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[others_specify][units]" class="w-full border-none p-1 unit"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[others_specify][cost]" class="w-full border-none p-1 cost"></td>
+                                    <td class="py-2 px-4"><input type="number" name="utilities[others_specify][total]" class="w-full border-none p-1 total" readonly></td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td colspan="3" class="py-2 px-4 text-right">Totals</td>
+                                    <td class="py-2 px-4"><input type="number" class="w-full border-none p-1" id="utilitiesTotals" name="utilitiesTotals" readonly></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">8. Environmental, Social, and Governance (ESG) Sustainability Compliance</h4>
+                    <h5 class="text-md font-semibold text-gray-600 mb-2">Report on (ESG) Sustainability Initiatives</h5>
+                    <div class="mb-6">
+                        <label for="esgInitiatives" class="block text-sm font-medium text-gray-700 mb-2">Provide information on initiatives that you are undertaking in the operations to reduce the carbon footprint/negative environmental impact;</label>
+                        <textarea id="esgInitiatives" name="esgInitiatives" rows="4" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+                    <div class="mb-6">
+                        <label for="wasteManagement" class="block text-sm font-medium text-gray-700 mb-2">Provide information on the status of adherence to the Environmental Management and Coordination Act, EMCA on Waste Management.</label>
+                        <textarea id="wasteManagement" name="wasteManagement" rows="4" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+        
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">9. COMMENTS/ SUGGESTIONS</h4>
+                    <div class="mb-6">
+                        <label for="commentsSuggestions" class="block text-sm font-medium text-gray-700 mb-2">(Please share any challenges faced and/or make suggestions to improve the regulatory environment.)</label>
+                        <textarea id="commentsSuggestions" name="commentsSuggestions" rows="6" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+                </section>
+            </div>
+
+            <div class="form-step" id="step-5">
+                <section class="mb-8 p-4 border-t-2 border-gray-300 pt-4">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 section-title">SUBMISSION DETAILS</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="signed" class="block text-sm font-medium text-gray-700">Signed:</label>
+                            <input type="text" id="signed" name="submissionSigned" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Name:</label>
+                            <input type="text" id="name" name="submissionName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="title" class="block text-sm font-medium text-gray-700">Title:</label>
+                            <input type="text" id="title" name="submissionTitle" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="date" class="block text-sm font-medium text-gray-700">Date:</label>
+                            <input type="date" id="date" name="submissionDate" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-sm font-medium text-gray-700 mb-2">Company Stamp:</p>
+                        <div class="border border-gray-300 rounded-md shadow-sm p-8 h-32 flex items-center justify-center text-gray-400 italic">
+                            [ Company Stamp Here - This will be a physical stamp ]
+                        </div>
+                         <label for="companyStampFile" class="block text-sm font-medium text-gray-700 mt-2">Upload Scanned Company Stamp (Optional):</label>
+                        <input type="file" id="companyStampFile" name="companyStampFile" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    </div>
+                    <p class="text-sm text-gray-600 italic mt-4">(NB: Where Nil returns are submitted, an explanation MUST be provided under the Comments/Suggestions section of this form)</p>
+                    <p class="text-lg font-bold text-center text-gray-800 mt-6">THANK YOU FOR COMPLETING THE FORM</p>
+                </section>
+        
+                <section class="mb-8 p-4 border-t-2 border-gray-300 pt-4 bg-gray-50 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 section-title">For Official Use</h3>
+                    <p class="text-gray-600 mb-4">This section is to be completed by SEZA officials only.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="approvedCheckbox" name="officialApproved" class="h-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
+                            <label for="approvedCheckbox" class="ml-2 block text-sm font-semibold text-green-700 flex items-center">
+                                <svg class="w-5 h-5 mr-1 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Approved
+                            </label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="rejectedCheckbox" name="officialRejected" class="h-4 w-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                            <label for="rejectedCheckbox" class="ml-2 block text-sm font-semibold text-red-700 flex items-center">
+                                <svg class="w-5 h-5 mr-1 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <line x1="8" y1="8" x2="16" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="16" y1="8" x2="8" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Rejected
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="checkedByName" class="block text-sm font-medium text-gray-700">Checked By:</label>
+                            <input type="text" id="checkedByName" name="officialCheckedBy" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100" readonly>
+                        </div>
+                        <div>
+                            <label for="verifiedByName" class="block text-sm font-medium text-gray-700">Verified by:</label>
+                            <input type="text" id="verifiedByName" name="officialVerifiedBy" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100" readonly>
+                        </div>
+                        <div>
+                            <label for="approvedByName" class="block text-sm font-medium text-gray-700">Name:</label>
+                            <input type="text" id="approvedByName" name="officialApprovedByName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100" readonly>
+                        </div>
+                        <div>
+                            <label for="approvedByTitle" class="block text-sm font-medium text-gray-700">Title:</label>
+                            <input type="text" id="approvedByTitle" name="officialApprovedByTitle" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100" readonly>
+                        </div>
+                        <div>
+                            <label for="approvedBySignature" class="block text-sm font-medium text-gray-700">Signature:</label>
+                            <input type="text" id="approvedBySignature" name="officialApprovedBySignature" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100" readonly>
+                        </div>
+                        <div>
+                            <label for="approvedByDate" class="block text-sm font-medium text-gray-700">Date:</label>
+                            <input type="date" id="approvedByDate" name="officialApprovedByDate" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100" readonly>
+                        </div>
+                    </div>
+                    <p class="text-sm text-red-700 font-semibold mt-4">N/B A COMPLIANCE CERTIFICATE WILL NOT BE ISSUED IF THE COMPLIANCE RETURNS ARE SUBMITTED LATE OR REJECTED BY THE AUTHORITY</p>
+                </section>
+            </div>
+
+            <div class="mt-8 flex justify-between">
+                <button type="button" id="prevBtn" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg shadow focus:outline-none focus:shadow-outline transition duration-150 ease-in-out">Previous</button>
+                <button type="button" id="nextBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow focus:outline-none focus:shadow-outline transition duration-150 ease-in-out">Next</button>
+                <button type="submit" id="submitBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow focus:outline-none focus:shadow-outline transition duration-150 ease-in-out" style="display:none;">Submit Form</button>
+                
+                <!-- DEBUG: Test button always visible -->
+                <button type="button" id="testSubmitBtn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow focus:outline-none focus:shadow-outline transition duration-150 ease-in-out ml-2">🧪 TEST SUBMIT</button>
+            </div>
+             <div id="formMessage"></div> </form>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                console.log('🚀 Compliance form initializing...');
+                
+                const steps = document.querySelectorAll('.form-step');
+                const progressBar = document.getElementById('progressBar');
+                const stepIndicators = document.querySelectorAll('.step-indicator');
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                const submitBtn = document.getElementById('submitBtn');
+                const form = document.getElementById('complianceForm');
+                const formMessage = document.getElementById('formMessage');
+                
+                console.log('📋 Form elements found:', {
+                    steps: steps.length,
+                    progressBar: !!progressBar,
+                    stepIndicators: stepIndicators.length,
+                    prevBtn: !!prevBtn,
+                    nextBtn: !!nextBtn,
+                    submitBtn: !!submitBtn,
+                    form: !!form,
+                    formMessage: !!formMessage
+                });
+                
+                let currentStep = 0;
+                const totalSteps = steps.length;
+
+                // Initialize API client for Supabase backend
+                const api = new APIClient(); 
+
+                const approvedCheckbox = document.getElementById('approvedCheckbox');
+                const rejectedCheckbox = document.getElementById('rejectedCheckbox');
+
+                if(approvedCheckbox && rejectedCheckbox) {
+                    approvedCheckbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            rejectedCheckbox.checked = false;
+                        }
+                    });
+
+                    rejectedCheckbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            approvedCheckbox.checked = false;
+                        }
+                    });
+                }
+                
+                function updateFormStep() {
+                    steps.forEach((step, index) => {
+                        step.classList.toggle('form-step-active', index === currentStep);
+                    });
+
+                    const progressPercentage = ((currentStep + 1) / totalSteps) * 100;
+                    progressBar.style.width = progressPercentage + '%';
+                    progressBar.textContent = Math.round(progressPercentage) + '%';
+                    
+                    stepIndicators.forEach((indicator, index) => {
+                        indicator.classList.remove('step-indicator-active', 'step-indicator-completed');
+                        if (index < currentStep) {
+                            indicator.classList.add('step-indicator-completed');
+                        } else if (index === currentStep) {
+                            indicator.classList.add('step-indicator-active');
+                        }
+                    });
+
+                    prevBtn.style.display = currentStep === 0 ? 'none' : 'inline-block';
+                    nextBtn.style.display = currentStep === totalSteps - 1 ? 'none' : 'inline-block';
+                    submitBtn.style.display = currentStep === totalSteps - 1 ? 'inline-block' : 'none';
+                }
+
+                nextBtn.addEventListener('click', () => {
+                    if (currentStep < totalSteps - 1) {
+                        currentStep++;
+                        updateFormStep();
+                         window.scrollTo(0, 0);
+                    }
+                });
+
+                prevBtn.addEventListener('click', () => {
+                    if (currentStep > 0) {
+                        currentStep--;
+                        updateFormStep();
+                         window.scrollTo(0, 0);
+                    }
+                });
+                
+                function showMessage(message, type) {
+                    formMessage.textContent = message;
+                    formMessage.className = ''; 
+                    formMessage.classList.add(type); 
+                    formMessage.style.display = 'block';
+                }
+
+                form.addEventListener('submit', async function(event) {
+                    event.preventDefault();
+                    console.log('📝 Form submission triggered!');
+                    
+                    // Check authentication
+                    if (!api.isAuthenticated()) {
+                        console.log('❌ User not authenticated');
+                        showMessage('Please log in to submit the form.', 'error');
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 2000);
+                        return;
+                    }
+
+                    console.log('✅ User authenticated, proceeding with submission');
+                    showMessage('Submitting form data...', 'loading');
+                    submitBtn.disabled = true;
+                    prevBtn.disabled = true;
+
+                    try {
+                        // Collect form data
+                        const formData = new FormData(form);
+                        const data = {};
+                        
+                        // Process form fields
+                        formData.forEach((value, key) => {
+                            if (form.elements[key] && (form.elements[key].type === 'checkbox' || form.elements[key].type === 'radio')) {
+                                if (form.elements[key].checked) {
+                                    if (!data[key]) {
+                                        data[key] = value; 
+                                    } else if (Array.isArray(data[key])) {
+                                        data[key].push(value); 
+                                    } else {
+                                        data[key] = [data[key], value]; 
+                                    }
+                                }
+                            } else if (key.includes('[')) { 
+                                data[key] = value;
+                            } else {
+                                data[key] = value;
+                            }
+                        });
+
+                        // Handle file inputs
+                        const fileInputs = form.querySelectorAll('input[type="file"]');
+                        fileInputs.forEach(input => {
+                            if (input.files.length > 0) {
+                                data[input.name] = input.files[0].name; 
+                            } else {
+                                data[input.name] = ''; 
+                            }
+                        });
+
+                        // Add metadata
+                        data.submitted_at = new Date().toISOString();
+                        data.user_id = api.getUserInfo()?.id;
+                        data.status = 'pending';
+
+                        console.log('Submitting compliance data:', data);
+
+                        // Submit to Supabase backend
+                        const response = await api.request('/api/compliance/submit', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(data)
+                        });
+
+                        if (response.success) {
+                            showMessage('Form submitted successfully! Your compliance return has been saved.', 'success');
+                            console.log('Compliance submission successful:', response);
+                            
+                            // Optionally redirect after successful submission
+                            setTimeout(() => {
+                                if (confirm('Form submitted successfully! Would you like to return to the dashboard?')) {
+                                    window.location.href = 'dashboard';
+                                }
+                            }, 3000);
+                        } else {
+                            showMessage('Error submitting form: ' + (response.message || 'Unknown error from server.'), 'error');
+                        }
+                    } catch (error) {
+                        console.error('Error submitting compliance form:', error);
+                        showMessage('Error submitting form: ' + error.message, 'error');
+                    } finally {
+                        submitBtn.disabled = false;
+                        prevBtn.disabled = false;
+                    }
+                });
+
+                // --- START: Postal Address Autofill ---
+                const postalAddresses = [
+                    { poBox: "12345", postalCode: "00100", town: "Nairobi" },
+                    { poBox: "67890", postalCode: "00200", town: "City Square" },
+                    { poBox: "11223", postalCode: "80100", town: "Mombasa" },
+                    { poBox: "44556", postalCode: "40100", town: "Kisumu" },
+                    { poBox: "23722", postalCode: "00100", town: "Nairobi" } // Added SEZA's own address as an example
+                ]
+
+                const poBoxSelect = document.getElementById('poBox');
+                const postalCodeInput = document.getElementById('postalCode');
+                const postOfficeTownInput = document.getElementById('postOfficeTown');
+
+                // Populate P.O. Box dropdown
+                if (poBoxSelect) {
+                    postalAddresses.forEach(addr => {
+                        const option = document.createElement('option');
+                        option.value = addr.poBox;
+                        option.textContent = addr.poBox;
+                        poBoxSelect.appendChild(option);
+                    });
+
+                    // Add event listener to P.O. Box dropdown
+                    poBoxSelect.addEventListener('change', function() {
+                        const selectedPoBox = this.value;
+                        const selectedAddress = postalAddresses.find(addr => addr.poBox === selectedPoBox);
+
+                        if (selectedAddress) {
+                            postalCodeInput.value = selectedAddress.postalCode;
+                            postOfficeTownInput.value = selectedAddress.town;
+                        } else {
+                            postalCodeInput.value = '';
+                            postOfficeTownInput.value = '';
+                        }
+                    });
+                }
+                // --- END: Postal Address Autofill ---
+
+
+                function updateRowNumbers(tableId) {
+                    const table = document.getElementById(tableId);
+                    if (!table) return;
+                    const rows = table.querySelectorAll('tbody tr:not(.font-bold)'); 
+                    rows.forEach((row, index) => {
+                        const rowNumberInput = row.querySelector('td:first-child .row-number');
+                        if (rowNumberInput) {
+                            rowNumberInput.value = index + 1;
+                        }
+                        const inputs = row.querySelectorAll('input:not(.row-number):not([type="button"]), select, textarea');
+                        const namePrefix = table.id.replace('Table', ''); 
+                        inputs.forEach(input => {
+                            const oldName = input.getAttribute('name');
+                            if (oldName && oldName.includes('[')) { 
+                                const newName = oldName.replace(/\[\d+\]/, `[${index}]`);
+                                input.setAttribute('name', newName);
+                            }
+                        });
+                    });
+                }
+
+                function addRowToTable(tableId, namePrefix) {
+                    const table = document.getElementById(tableId);
+                    if (!table) return;
+                    const tbody = table.getElementsByTagName('tbody')[0];
+                    const subtotalRow = tbody.querySelector('tr.font-bold');
+                    const newRowIndex = tbody.rows.length - (subtotalRow ? 1 : 0); 
+
+                    const newRow = tbody.insertRow(newRowIndex); 
+
+                    newRow.innerHTML = `
+                        <td class="py-2 px-4"><input type="number" class="w-full border-none p-1 row-number" value="${newRowIndex + 1}" readonly></td>
+                        <td class="py-2 px-4"><input type="text" name="${namePrefix}[${newRowIndex}][goods]" class="w-full border-none p-1"></td>
+                        <td class="py-2 px-4"><input type="number" name="${namePrefix}[${newRowIndex}][units]" class="w-full border-none p-1 unit"></td>
+                        <td class="py-2 px-4"><input type="number" name="${namePrefix}[${newRowIndex}][price]" class="w-full border-none p-1 price"></td>
+                        <td class="py-2 px-4"><input type="number" name="${namePrefix}[${newRowIndex}][total]" class="w-full border-none p-1 total" readonly></td>
+                        <td class="py-2 px-4"><button type="button" class="delete-row-btn">Delete</button></td>
+                    `;
+                    updateRowNumbers(tableId); 
+                    
+                    const newInputs = newRow.querySelectorAll('.unit, .price');
+                    newInputs.forEach(input => {
+                        input.addEventListener('input', () => {
+                             const config = tablesToCalculate.find(tc => tc.id === tableId);
+                             if (config) {
+                                calculateTableTotals(config.id, config.subtotal, config.grandTotal, config.isInput);
+                             }
+                        });
+                    });
+                }
+
+                document.querySelectorAll('#exportsTable, #domesticSalesTable, #importsTable, #localPurchasesTable').forEach(table => {
+                    table.addEventListener('click', function(event) {
+                        if (event.target.classList.contains('delete-row-btn')) {
+                            const row = event.target.closest('tr');
+                            const tableId = table.id;
+                            if (row && row.parentNode) { 
+                                const dataRows = Array.from(row.parentNode.querySelectorAll('tr:not(.font-bold)'));
+                                if (dataRows.length > 1 || !row.parentNode.querySelector('tr.font-bold')) {
+                                    row.parentNode.removeChild(row);
+                                    updateRowNumbers(tableId);
+                                    const config = tablesToCalculate.find(tc => tc.id === tableId);
+                                    if (config) {
+                                       calculateTableTotals(config.id, config.subtotal, config.grandTotal, config.isInput);
+                                    }
+                                } else {
+                                    row.querySelectorAll('input:not([readonly])').forEach(input => input.value = '');
+                                    const config = tablesToCalculate.find(tc => tc.id === tableId);
+                                    if (config) {
+                                       calculateTableTotals(config.id, config.subtotal, config.grandTotal, config.isInput);
+                                    }
+                                }
+                            }
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.add-row-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const tableId = this.dataset.tableId;
+                        const namePrefix = this.dataset.namePrefix;
+                        addRowToTable(tableId, namePrefix);
+                    });
+                });
+
+                function calculateTableTotals(tableId, subtotalId, grandTotalId, isInputGrandTotal = false) {
+                    const table = document.getElementById(tableId);
+                    if (!table) return; 
+
+                    const rows = table.querySelectorAll('tbody tr:not(.font-bold)'); 
+                    let tableSubtotal = 0;
+
+                    rows.forEach(row => {
+                        const unitInput = row.querySelector('.unit');
+                        const priceInput = row.querySelector('.price');
+                        const costInput = row.querySelector('.cost'); 
+                        const totalInput = row.querySelector('.total');
+
+                        if (totalInput && (unitInput || costInput)) { 
+                            let val1 = 0;
+                            let val2 = 0;
+
+                            if (unitInput && priceInput) { 
+                                val1 = parseFloat(unitInput.value) || 0;
+                                val2 = parseFloat(priceInput.value) || 0;
+                            } else if (unitInput && costInput) { 
+                                val1 = parseFloat(unitInput.value) || 0;
+                                val2 = parseFloat(costInput.value) || 0;
+                            }
+                            
+                            let rowTotal = val1 * val2;
+                            totalInput.value = rowTotal ? rowTotal.toFixed(2) : ''; 
+                            tableSubtotal += rowTotal;
+                        }
+                    });
+
+                    const subtotalEl = document.getElementById(subtotalId);
+                    if (subtotalEl) {
+                        subtotalEl.value = tableSubtotal ? tableSubtotal.toFixed(2) : '';
+                    }
+
+                    if (grandTotalId) {
+                        const grandTotalEl = document.getElementById(grandTotalId);
+                        if (grandTotalEl) {
+                             if (isInputGrandTotal) { 
+                                const importsSubtotal = parseFloat(document.getElementById('importsSubtotal')?.value) || 0;
+                                const localPurchasesSubtotal = parseFloat(document.getElementById('localPurchasesSubtotal')?.value) || 0;
+                                grandTotalEl.value = (importsSubtotal + localPurchasesSubtotal) ? (importsSubtotal + localPurchasesSubtotal).toFixed(2) : '';
+                            } else if (grandTotalId === 'quarterlyTurnover') { 
+                                const exportsSubtotal = parseFloat(document.getElementById('exportsSubtotal')?.value) || 0;
+                                const domesticSalesSubtotal = parseFloat(document.getElementById('domesticSalesSubtotal')?.value) || 0;
+                                grandTotalEl.value = (exportsSubtotal + domesticSalesSubtotal) ? (exportsSubtotal + domesticSalesSubtotal).toFixed(2) : '';
+                            }
+                        }
+                    }
+                }
+                
+                const tablesToCalculate = [
+                    { id: 'exportsTable', subtotal: 'exportsSubtotal', grandTotal: 'quarterlyTurnover' },
+                    { id: 'domesticSalesTable', subtotal: 'domesticSalesSubtotal', grandTotal: 'quarterlyTurnover' },
+                    { id: 'importsTable', subtotal: 'importsSubtotal', grandTotal: 'totalInputs', isInput: true },
+                    { id: 'localPurchasesTable', subtotal: 'localPurchasesSubtotal', grandTotal: 'totalInputs', isInput: true },
+                    { id: 'utilitiesTable', subtotal: 'utilitiesTotals' } 
+                ];
+
+                tablesToCalculate.forEach(tblConfig => {
+                    const tableEl = document.getElementById(tblConfig.id);
+                    if (tableEl) {
+                        tableEl.addEventListener('input', function(event) {
+                            if (event.target.classList.contains('unit') || event.target.classList.contains('price') || event.target.classList.contains('cost')) {
+                                calculateTableTotals(tblConfig.id, tblConfig.subtotal, tblConfig.grandTotal, tblConfig.isInput);
+                            }
+                        });
+                        calculateTableTotals(tblConfig.id, tblConfig.subtotal, tblConfig.grandTotal, tblConfig.isInput); 
+                    }
+                });
+
+                updateFormStep(); 
+                
+                console.log('✅ Compliance form initialized successfully');
+                console.log('🎯 Current step:', currentStep + 1, 'of', totalSteps);
+                
+                // Add a test button click handler for debugging
+                if (submitBtn) {
+                    submitBtn.addEventListener('click', function() {
+                        console.log('🖱️ Submit button clicked!');
+                    });
+                }
+                
+                // Add test submit button listener
+                const testSubmitBtn = document.getElementById('testSubmitBtn');
+                if (testSubmitBtn) {
+                    testSubmitBtn.addEventListener('click', function() {
+                        console.log('🧪 TEST SUBMIT BUTTON CLICKED');
+                        console.log('🔐 Token (token):', localStorage.getItem('token'));
+                        console.log('🔐 Token (seza_token):', localStorage.getItem('seza_token'));
+                        console.log('🔐 API isAuthenticated:', api ? api.isAuthenticated() : 'API not found');
+                        console.log('🔐 API token:', api ? api.getToken() : 'API not found');
+                        alert('Test button clicked! Check console for authentication status.');
+                        
+                        // Use the same authentication check as the real form
+                        if (!api.isAuthenticated()) {
+                            console.log('❌ API says user not authenticated');
+                            alert('❌ Please log in first! (API check failed)');
+                            return;
+                        }
+                        
+                        console.log('✅ API authentication check passed');
+                        alert('✅ Authentication check passed! Now testing form submission...');
+                        
+                        // Try to submit the form data
+                        handleFormSubmission();
+                    });
+                }
+                
+                // Function to handle form submission
+                async function handleFormSubmission() {
+                    console.log('🚀 Starting form submission...');
+                    
+                    try {
+                        // Check authentication using API client
+                        console.log('🔍 API isAuthenticated():', api.isAuthenticated());
+                        console.log('🔍 API getToken():', api.getToken());
+                        
+                        if (!api.isAuthenticated()) {
+                            alert('❌ Please log in first!');
+                            window.location.href = 'login.html';
+                            return;
+                        }
+                        
+                        console.log('✅ Authentication passed, collecting form data...');
+                        
+                        // Collect form data
+                        const formData = new FormData(form);
+                        const data = {};
+                        
+                        for (let [key, value] of formData.entries()) {
+                            data[key] = value;
+                        }
+                        
+                        console.log('📋 Form data collected:', data);
+                        
+                        // Submit to API using the same method as the main form
+                        const response = await api.request('/api/compliance/submit', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(data)
+                        });
+                        
+                        console.log('📡 API Response status:', response.status || 'No status');
+                        console.log('📡 API Response:', response);
+                        
+                        if (response.success) {
+                            console.log('✅ Submission successful:', response);
+                            alert('✅ Form submitted successfully!');
+                        } else {
+                            console.error('❌ Submission failed:', response.message || response);
+                            alert('❌ Form submission failed: ' + (response.message || JSON.stringify(response)));
+                        }
+                        
+                    } catch (error) {
+                        console.error('💥 Error during submission:', error);
+                        alert('💥 Error: ' + error.message);
+                    }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

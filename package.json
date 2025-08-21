@@ -1,0 +1,55 @@
+{
+  "name": "seza-compliance-portal",
+  "version": "1.0.0",
+  "description": "SEZA Compliance Portal - A complete web application for managing SEZA compliance forms and submissions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "setup": "node -e \"console.log('Run setup.bat on Windows or setup.sh on Unix/Linux/macOS')\"",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting not configured\"",
+    "build": "echo \"No build process required for this project\""
+  },
+  "keywords": [
+    "seza",
+    "compliance",
+    "portal",
+    "nodejs",
+    "express",
+    "admin-panel",
+    "dashboard",
+    "supabase"
+  ],
+  "author": "SEZA Portal Team",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.53.0",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seza-portal/compliance-portal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seza-portal/compliance-portal/issues"
+  },
+  "homepage": "https://github.com/seza-portal/compliance-portal#readme"
+} 
