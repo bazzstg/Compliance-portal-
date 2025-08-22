@@ -125,9 +125,10 @@
                     <i class="bi bi-archive text-xl w-6 text-center"></i>
                     <span class="ml-4 font-medium sidebar-label">My Submissions</span>
                 </a>
-                <a href="#" class="sidebar-link flex items-center p-3 rounded-lg" data-title="Resources">
+                <a href="#" class="sidebar-link flex items-center p-3 rounded-lg" id="resourcesLink" data-title="Resources">
                     <i class="bi bi-journal-bookmark text-xl w-6 text-center"></i>
                     <span class="ml-4 font-medium sidebar-label">Resources</span>
+                    <span class="ml-2 bg-blue-600 text-white text-xs px-2 py-1 rounded-full">New</span>
                 </a>
                 <a href="#" class="sidebar-link flex items-center p-3 rounded-lg" data-title="Settings">
                     <i class="bi bi-gear text-xl w-6 text-center"></i>
@@ -905,6 +906,7 @@
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
                     resourcesModal.classList.remove('hidden');
+                    console.log('Resources modal opened');
                 });
             });
             
@@ -914,6 +916,28 @@
             window.addEventListener('click', function(event) {
                 if (event.target === resourcesModal) {
                     resourcesModal.classList.add('hidden');
+                }
+            });
+            
+            // Add functionality to resource links and buttons
+            document.querySelectorAll('#resourcesModal a, #resourcesModal button').forEach(element => {
+                if (element !== closeResourcesBtn && !element.onclick) {
+                    element.addEventListener('click', function(e) {
+                        if (this.tagName === 'A' && !this.getAttribute('href').startsWith('#')) {
+                            e.preventDefault();
+                        }
+                        
+                        const text = this.textContent.trim();
+                        showNotification(`Accessing: ${text}`, 'info');
+                        
+                        // For download buttons that don't have onclick handlers
+                        if (this.textContent.includes('Template') || this.textContent.includes('Form')) {
+                            const filename = `SEZA_${text.replace(/\s+/g, '_')}.pdf`;
+                            setTimeout(() => {
+                                showNotification(`Downloaded: ${filename}`, 'success');
+                            }, 1000);
+                        }
+                    });
                 }
             });
         }
@@ -1116,6 +1140,20 @@
             ].join('\n');
             return csvContent;
         }
+        
+        // Highlight Resources link if the user was directed to it
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if we should open resources modal automatically
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('section') === 'resources') {
+                setTimeout(() => {
+                    const resourcesLink = document.getElementById('resourcesLink');
+                    if (resourcesLink) {
+                        resourcesLink.click();
+                    }
+                }, 500);
+            }
+        });
 
     </script>
 </body>

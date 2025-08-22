@@ -5,7 +5,7 @@ class DatabaseService {
     // User     async getUserById(userId) {
     async createUser(userData) {
         try {
-            const { id, username, email, role = 'user', company_name, email_verified = false } = userData;
+            const { id, username, email, role = 'user', company_name } = userData;
             
             // Use admin client to bypass RLS for user creation
             const { data, error } = await supabaseAdmin
@@ -16,7 +16,6 @@ class DatabaseService {
                     email,
                     role,
                     company_name,
-                    email_verified,
                     created_at: new Date().toISOString(),
                     updated_at: new Date().toISOString()
                 }])

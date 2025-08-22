@@ -293,21 +293,93 @@ npm install --save-dev package-name
 
 ### Environment Variables
 
-Create a `.env` file:
+Create a `.env.production` file (already done in this repo):
 ```env
-PORT=3000
-JWT_SECRET=your-secure-secret-key
+# Supabase Configuration
+SUPABASE_URL=${SUPABASE_URL}
+SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+
+# Server Configuration
+PORT=${PORT}
 NODE_ENV=production
+BASE_URL=${BASE_URL}
+
+# JWT Configuration
+JWT_SECRET=${JWT_SECRET}
+JWT_EXPIRES_IN=24h
 ```
 
-### Process Management
+### Deployment Options
 
-Use PM2 for production:
+#### Option 1: Render (Recommended)
+
+1. **Create a Render Account**
+   - Sign up at [render.com](https://render.com)
+
+2. **Create a New Web Service**
+   - Click "New" > "Web Service"
+   - Connect to your GitHub repository or upload the code directly
+
+3. **Configure the Web Service**
+   - Name: `seza-compliance-portal` (or your preferred name)
+   - Environment: `Node`
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - Select the appropriate instance type (Free tier is fine for testing)
+
+4. **Set Environment Variables**
+   - Add all variables from your `.env.production` file:
+     - `SUPABASE_URL`: Your Supabase URL
+     - `SUPABASE_ANON_KEY`: Your Supabase anonymous key
+     - `SUPABASE_SERVICE_ROLE_KEY`: Your Supabase service role key
+     - `JWT_SECRET`: A secure JWT secret
+     - `NODE_ENV`: Set to `production`
+     - `BASE_URL`: Your Render app URL (e.g., `https://seza-compliance-portal.onrender.com`)
+     - `FRONTEND_URL`: Same as BASE_URL
+
+5. **Deploy**
+   - Click "Create Web Service"
+   - Wait for the deployment to complete
+
+#### Option 2: Vercel
+
+1. **Create a Vercel Account**
+   - Sign up at [vercel.com](https://vercel.com)
+
+2. **Import Your Project**
+   - Click "Add New" > "Project" and import from your repository
+
+3. **Configure the Project**
+   - Framework Preset: Other
+   - Build Command: `npm install`
+   - Output Directory: `.` (root directory)
+   - Install Command: `npm install`
+   - Development Command: `npm run dev`
+
+4. **Environment Variables**
+   - Add all variables from your `.env.production` file
+
+5. **Deploy**
+   - Click "Deploy"
+
+#### Option 3: Self-Hosting with PM2
+
+For VPS or dedicated servers:
+
 ```bash
+# Install PM2
 npm install -g pm2
+
+# Start your application with PM2
 pm2 start server.js --name "seza-portal"
+
+# Make PM2 start on boot
 pm2 save
 pm2 startup
+
+# Monitor your app
+pm2 monit
 ```
 
 ## Support
